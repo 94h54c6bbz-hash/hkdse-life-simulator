@@ -657,8 +657,9 @@ document.getElementById("t4GroupBtn").onclick=()=>doT4("group");
 document.getElementById("t4OffBtn").onclick=()=>doT4("off");
 document.getElementById("confirmElectivesBtn").onclick=()=>{
   const ck=[...document.querySelectorAll("#electivesGrid input:checked")];if(ck.length!==2&&ck.length!==3)return;
-  AudioEngine.playSfx("bell");state.electives=ck.map(el=>AVAILABLE_ELECTIVES[+el.value]);state.startedWith3X=(state.electives.length===3);
-  const mx=Math.max(state.apt.lang,state.apt.sci,state.apt.biz),baseAvg=avgStudy();
+
+  AudioEngine.playSfx("bell");const baseAvg=avgStudy();state.electives=ck.map(el=>AVAILABLE_ELECTIVES[+el.value]);state.startedWith3X=(state.electives.length===3);
+const mx=Math.max(state.apt.lang,state.apt.sci,state.apt.biz);
   state.electives.forEach(s=>{const v=state.apt[SUBJ_CAT[s]];state.affinity[s]=(v>=mx&&v>=2)?"high":(v===0&&mx>=3)?"low":"mid";state.subjects[s]=clamp(baseAvg+(state.affinity[s]==="high"?4:state.affinity[s]==="low"?-4:0),18,65);});
   appendLog(`你選擇了 ${state.electives.length}X 高中選修科：${state.electives.join("、")}！`);
   VN.setScene("bg_classroom_day");VN.setNPC("");VN.say("旁白",`選修科已鎖定為 ${state.electives.join("、")}！中三下學期正式開始。`);
