@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-theme="day">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>HKDSE Life Simulator v10.0</title>
 <style>
 :root,[data-theme="day"]{--acc:#3b82f6;--acc2:#2563eb;--lv:#ec4899;--ok:#10b981;--bad:#ef4444;--glass:rgba(15,23,42,.66);--glass2:rgba(15,23,42,.82);--glassB:rgba(255,255,255,.22);--card:#fff;--sub:#f8fafc;--inp:#fff;--ink:#1e293b;--muted:#64748b;--bd:#e2e8f0;--logB:#0f172a;--logI:#e2e8f0;}
@@ -142,6 +142,75 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 .goal-desc{font-size:12px;color:#cbd5e1;line-height:1.45;}
 @media(max-width:760px){.id-card{margin-left:0;}}
 @media(max-width:680px){.vn-char{height:68vh;max-width:52vw;}.float-hud{top:8px;left:8px;right:8px;}.glass-pill,.hud-icon-btn{padding:4px 9px;font-size:11.5px;}.tags-float{top:86px;left:8px;}.vn-text{font-size:13px;}}
+/* ==================== 電腦／手機全端自適應（RWD） ==================== */
+html,body{
+  height:100vh;
+  height:100dvh; /* 動態視口高度：自動扣除手機瀏覽器網址列，防止底部被切斷 */
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; /* 消除手機點擊 300ms 延遲 */
+}
+.stage-full{height:100vh;height:100dvh;}
+.float-dock{bottom:calc(14px + env(safe-area-inset-bottom));}
+.float-hud{top:calc(12px + env(safe-area-inset-top));}
+
+/* 平板與手機直屏（寬度 ≤ 768px） */
+@media(max-width:768px){
+  .float-hud{
+    top:calc(8px + env(safe-area-inset-top));
+    left:8px;right:8px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:6px;
+  }
+  .hud-group{justify-content:space-between;gap:5px;}
+  .glass-pill,.hud-icon-btn{padding:5px 9px;font-size:11.5px;}
+  .tags-float{top:calc(96px + env(safe-area-inset-top));left:8px;max-width:94vw;}
+
+  /* 立繪自適應：縮小高度並微調邊距，避免與底部選項重疊 */
+  .vn-char{height:56dvh;max-width:48vw;bottom:14dvh;}
+  .vn-char.left{left:-2%;}
+  .vn-char.right{right:-2%;}
+
+  /* 底部互動區與觸控按鈕（符合 44px 手指點擊標準） */
+  .float-dock{
+    width:95vw;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    gap:7px;
+  }
+  .choices-box{max-height:34dvh;gap:6px;}
+  .float-btn{
+    padding:10px 13px;
+    min-height:44px;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+  }
+  .vn-dialogue{padding:11px 14px;border-radius:14px;}
+  .vn-text{font-size:13.5px;line-height:1.55;min-height:38px;}
+
+  /* 置中卡片、校卡與彈窗自適應 */
+  .center-glass{max-height:52dvh;padding:13px;}
+  .id-card{width:min(380px,94vw);margin-left:0;max-height:86dvh;overflow-y:auto;}
+  .modal{width:94vw;max-height:84dvh;padding:15px;}
+  .drawer{width:92vw;}
+  .codex-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));}
+  .toast-item{white-space:normal;text-align:center;max-width:90vw;font-size:12px;}
+}
+
+/* 極窄手機螢幕（如 iPhone SE，寬度 ≤ 400px） */
+@media(max-width:400px){
+  .vn-char{height:48dvh;bottom:18dvh;}
+  .grid-2,.npc-grid{grid-template-columns:1fr;}
+  .glass-pill,.hud-icon-btn{font-size:11px;padding:4px 8px;}
+}
+
+/* 手機橫屏模式（高度 ≤ 500px） */
+@media(max-height:500px) and (orientation:landscape){
+  .vn-char{height:76dvh;bottom:0;}
+  .choices-box{max-height:36dvh;}
+  .vn-dialogue{padding:8px 14px;}
+  .vn-text{font-size:12.5px;min-height:28px;}
+}
 </style>
 </head>
 <body>
