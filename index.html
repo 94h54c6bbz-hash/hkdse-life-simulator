@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HKDSE Life Simulator v8 — 極簡浮動懸浮版</title>
+<title>HKDSE Life Simulator v10.0</title>
 <style>
 :root,[data-theme="day"]{--acc:#3b82f6;--acc2:#2563eb;--lv:#ec4899;--ok:#10b981;--bad:#ef4444;--glass:rgba(15,23,42,.66);--glass2:rgba(15,23,42,.82);--glassB:rgba(255,255,255,.22);--card:#fff;--sub:#f8fafc;--inp:#fff;--ink:#1e293b;--muted:#64748b;--bd:#e2e8f0;--logB:#0f172a;--logI:#e2e8f0;}
 [data-theme="night"]{--acc:#38bdf8;--acc2:#0ea5e9;--lv:#f472b6;--ok:#34d399;--bad:#f87171;--glass:rgba(2,6,23,.72);--glass2:rgba(2,6,23,.88);--glassB:rgba(148,163,184,.25);--card:#111827;--sub:#1e293b;--inp:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--bd:#334155;--logB:#020617;--logI:#cbd5e1;}
@@ -37,6 +37,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 .hud-group{display:flex;flex-wrap:wrap;align-items:center;gap:7px;pointer-events:auto;}
 .glass-pill{display:inline-flex;align-items:center;gap:6px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glassB);color:#f8fafc;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.22);}
 .glass-pill.love{background:rgba(219,39,119,.75);border-color:rgba(255,255,255,.3);}
+.glass-pill.goal{background:rgba(217,119,6,.82);border-color:rgba(253,224,71,.6);color:#fef9c3;}
 .wb-track{width:46px;height:7px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;}
 .wb-fill{height:100%;width:76%;background:var(--ok);border-radius:999px;transition:width .3s,background .3s;}
 .hud-icon-btn{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glassB);color:#fff;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s;box-shadow:0 4px 14px rgba(0,0,0,.22);}
@@ -87,7 +88,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 .vn-speaker.love{background:var(--lv);}.vn-speaker.warn{background:var(--bad);}
 .vn-text{font-size:14.5px;line-height:1.6;min-height:42px;}
 
-/* 抽屜與彈窗（日記 / 成績人脈 / 設定） */
+/* 抽屜與彈窗（日記 / 成績人脈 / 圖鑑 / 設定） */
 .overlay{position:fixed;inset:0;background:rgba(2,6,23,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;}.overlay.show{opacity:1;pointer-events:auto;}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--card);color:var(--ink);border-left:1px solid var(--bd);padding:16px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.22,1,.36,1);z-index:50;box-shadow:-10px 0 30px rgba(0,0,0,.3);}
 .drawer.open{transform:translateX(0);}
@@ -102,6 +103,44 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 .m-subj-card{background:var(--sub);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:12px;}.m-subj-card strong{display:block;font-size:13px;}
 .form-group{display:grid;gap:6px;margin-bottom:12px;font-size:13px;font-weight:600;}
 .form-group input[type="text"],.form-group select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--inp);color:var(--ink);font-size:13px;}
+.codex-tabs{display:flex;gap:6px;margin-bottom:12px;}.codex-tab{flex:1;padding:7px;border-radius:10px;border:1px solid var(--bd);background:var(--sub);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;}.codex-tab.active{background:var(--acc);color:#fff;border-color:var(--acc);}.codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px;max-height:54vh;overflow-y:auto;padding-right:2px;}.codex-card{background:var(--sub);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;font-size:12px;line-height:1.4;}.codex-card.unlocked{border-color:var(--ok);background:rgba(16,185,129,.08);}.codex-card.locked{opacity:.62;}.codex-card.secret{background:#0f172a;color:#cbd5e1;border-color:#475569;}.codex-card.secret strong{color:#f8fafc;}.codex-card strong{display:block;font-size:13px;margin-bottom:2px;color:var(--ink);}.uni-group{margin-bottom:10px;}.uni-head{font-size:12.5px;font-weight:800;margin-bottom:5px;color:var(--acc);}.offer-pills{display:flex;flex-wrap:wrap;gap:5px;}.offer-pill{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--bd);background:var(--sub);color:var(--muted);}.offer-pill.unlocked{background:rgba(16,185,129,.15);border-color:var(--ok);color:var(--ink);font-weight:700;}
+.toast-stack{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:center;}
+.toast-item{background:rgba(15,23,42,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #facc15;color:#fef08a;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:toastIn .35s cubic-bezier(.22,1,.36,1),toastOut .4s ease 3.2s forwards;white-space:nowrap;}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px);}}
+
+/* v10.0 開局校卡（香港中學學生證）與目標抽卡 */
+.onboard-wrap{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+.onboard-wrap.open{display:flex;}
+.id-card{width:min(400px,92vw);background:rgba(255,255,255,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.78);border-radius:18px;overflow:hidden;color:#0f172a;box-shadow:0 24px 60px rgba(2,6,23,.48);margin-left:clamp(0px,14vw,180px);}
+.id-header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 70%,#1d4ed8 100%);color:#fff;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid #f59e0b;}
+.id-school{display:flex;align-items:center;gap:8px;}
+.id-crest{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid #fde047;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.id-school-txt strong{display:block;font-size:12.5px;letter-spacing:.6px;line-height:1.2;}
+.id-school-txt span{font-size:9.5px;color:#cbd5e1;letter-spacing:1px;text-transform:uppercase;}
+.id-year{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(250,204,21,.2);border:1px solid rgba(253,224,71,.6);color:#fef08a;}
+.id-body{padding:14px 16px 13px;display:flex;flex-direction:column;gap:10px;}
+.id-row{display:flex;flex-direction:column;gap:4px;}
+.id-label{font-size:10.5px;font-weight:800;color:#475569;letter-spacing:.5px;display:flex;justify-content:space-between;}
+.id-input{width:100%;padding:7px 10px;border-radius:9px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13.5px;font-weight:700;outline:none;}
+.id-input:focus{border-color:#2563eb;background:#fff;}
+.id-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;}
+.id-btn{padding:6px 8px;border-radius:8px;border:1.5px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;cursor:pointer;transition:all .14s;text-align:center;}
+.id-btn:hover{border-color:#93c5fd;background:#eff6ff;}
+.id-btn.active{background:#1e3a8a;border-color:#1e3a8a;color:#fff;}
+.id-hint{font-size:11px;color:#64748b;line-height:1.4;margin-top:1px;}
+.id-submit{width:100%;padding:9px 14px;border-radius:10px;border:none;background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:2px;box-shadow:0 6px 16px rgba(37,99,235,.32);}
+.id-footer{padding:7px 16px;background:#f1f5f9;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#64748b;font-family:ui-monospace,Menlo,monospace;}
+.goal-panel{width:min(620px,94vw);background:rgba(15,23,42,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.26);border-radius:20px;padding:20px 22px;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,.55);}
+.goal-panel h2{margin:0 0 6px;font-size:18px;font-weight:800;}
+.goal-sub{font-size:12.5px;color:#cbd5e1;margin-bottom:12px;line-height:1.5;}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}
+.goal-card{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);border-radius:14px;padding:13px;cursor:pointer;transition:all .16s;display:flex;flex-direction:column;gap:5px;}
+.goal-card:hover{border-color:#facc15;background:rgba(250,204,21,.16);transform:translateY(-2px);}
+.goal-tier{display:inline-block;width:fit-content;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(250,204,21,.22);color:#fde047;}
+.goal-title{font-size:14px;font-weight:800;color:#fff;}
+.goal-desc{font-size:12px;color:#cbd5e1;line-height:1.45;}
+@media(max-width:760px){.id-card{margin-left:0;}}
 @media(max-width:680px){.vn-char{height:68vh;max-width:52vw;}.float-hud{top:8px;left:8px;right:8px;}.glass-pill,.hud-icon-btn{padding:4px 9px;font-size:11.5px;}.tags-float{top:86px;left:8px;}.vn-text{font-size:13px;}}
 </style>
 </head>
@@ -124,14 +163,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
     <span class="glass-pill">❤️ <span class="wb-track"><span id="hudWbBar" class="wb-fill"></span></span> <span id="hudWb">76</span></span>
     <span class="glass-pill">💰 <span id="hudMoney">$1200</span></span>
     <span class="glass-pill love" id="hudLoveWrap" style="display:none;">💗 <span id="hudLove">60</span></span>
+    <span class="glass-pill goal" id="hudGoalWrap" style="display:none;">🎯 <span id="hudGoal"></span></span>
   </div>
   <div class="hud-group">
+    <button id="openCodexBtn" class="hud-icon-btn">🏆 圖鑑</button>
     <button id="openStatsBtn" class="hud-icon-btn">📊 成績</button>
     <button id="openLogBtn" class="hud-icon-btn">📜 日記</button>
     <button id="openSettingsBtn" class="hud-icon-btn">⚙️ 設定</button>
   </div>
 </header>
 <div class="tags-float" id="tagsRow"></div>
+<div id="toastStack" class="toast-stack"></div>
 
 <!-- 底部一體化懸浮控制台（選項 ＋ 對話框） -->
 <main class="float-dock">
@@ -152,7 +194,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
       <button id="t2LightBtn" class="float-btn">🎧 邊散步邊聽英語 Podcast 輕鬆過渡</button>
     </div>
     <div id="cardT3" class="choices-box" style="display:none;">
-      <button class="float-btn t3NpcBtn" data-npc="classmate">👦 約阿朗拆解數理與選修題</button>
+      <button id="t3BestieBtn" class="float-btn t3NpcBtn" data-npc="classmate">👦 約阿朗拆解數理與選修題</button>
       <button class="float-btn t3NpcBtn" data-npc="teacher">👩‍🏫 請 Miss Chan 批改中英文作文</button>
       <button class="float-btn t3NpcBtn" data-npc="counselor">🧑‍⚕️ 到輔導室疏導壓力與作息</button>
       <button id="t3ParttimeBtn" class="float-btn">💼 週末外出做兼職賺生活費（+$500）</button>
@@ -167,6 +209,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
 
   <!-- 劇情事件懸浮按鈕 -->
   <div id="eventSection" class="choices-box" style="display:none;"></div>
+  <!-- 暑假特別企劃 / 羈絆 / 放榜後反轉懸浮按鈕 -->
+  <div id="specialSection" class="choices-box" style="display:none;"></div>
 
   <!-- 中央毛玻璃卡片（Mock / 選科 / JUPAS / 終局） -->
   <div id="mockSection" style="display:none;"></div>
@@ -200,12 +244,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
   <div class="panel-head"><h3>📊 學業分科與人脈</h3><button class="ui-btn closePanelBtn">✕ 關閉</button></div>
   <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">進度：<strong id="mTermProgress">-</strong><br/>綜合評估：<strong id="mStudyLabel">-</strong><br/>選修科：<strong id="mElectives">尚未選擇</strong></div>
   <div class="npc-grid">
-    <div class="npc-chip"><strong>👦 阿朗</strong>關係 <span id="npcClassmate">10</span></div>
-    <div class="npc-chip"><strong>👩‍🏫 Miss Chan</strong>關係 <span id="npcTeacher">10</span></div>
-    <div class="npc-chip"><strong>🧑‍⚕️ 輔導老師</strong>關係 <span id="npcCounselor">10</span></div>
+    <div class="npc-chip"><strong id="npcBestieLabel">👦 阿朗</strong>關係 <span id="npcClassmate">10/100</span></div>
+    <div class="npc-chip"><strong>👩‍🏫 Miss Chan</strong>關係 <span id="npcTeacher">10/100</span></div>
+    <div class="npc-chip"><strong>🧑‍⚕️ 輔導老師</strong>關係 <span id="npcCounselor">10/100</span></div>
   </div>
   <div style="font-size:13px;font-weight:700;margin-bottom:6px;">各科熟練度暗線</div>
   <div id="mSubjectsGrid" class="grid-2"></div>
+</div>
+<div id="codexModal" class="modal" style="width:min(580px,94vw);">
+  <div class="panel-head"><h3>🏆 跨局青春圖鑑</h3><button class="ui-btn closePanelBtn">✕ 關閉</button></div>
+  <div class="codex-tabs">
+    <button class="codex-tab active" data-tab="endings">🎬 人生結局 <span id="cxEndCnt"></span></button>
+    <button class="codex-tab" data-tab="badges">🏅 青春徽章 <span id="cxBdgCnt"></span></button>
+    <button class="codex-tab" data-tab="offers">🏛️ 八大 Offer <span id="cxOffCnt"></span></button>
+  </div>
+  <div id="codexBody"></div>
 </div>
 <div id="settingsModal" class="modal">
   <div class="panel-head"><h3>⚙️ 遊戲設定與重開</h3><button class="ui-btn closePanelBtn">✕ 關閉</button></div>
@@ -213,8 +266,51 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans T
   <div class="form-group"><label>音樂與音效</label><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><button id="bgmToggleBtn" class="ui-btn">🎵 音樂：關</button><button id="sfxToggleBtn" class="ui-btn active-toggle">🔔 音效：開</button><span style="font-size:12px;">🔊</span><input id="volSlider" type="range" min="0" max="100" value="40" style="width:90px;accent-color:var(--acc);" /></div></div>
   <hr style="border:none;border-top:1px solid var(--bd);margin:14px 0;" />
   <div class="form-group"><label for="nameInput">學生名稱</label><input id="nameInput" type="text" value="Alex" /></div>
+  <div class="form-group"><label for="genderSelect">主角性別</label><select id="genderSelect"><option value="male">👦 男主角</option><option value="female">👧 女主角</option></select></div>
   <div class="form-group"><label for="bgSelect">家庭背景難度</label><select id="bgSelect"><option value="normal">普通模式：小康家庭</option><option value="tiger">困難模式：高壓虎媽</option><option value="grassroots">地獄模式：基層兼職</option></select></div>
   <button id="startBtn" class="ui-btn primary" style="width:100%;">套用設定並開始／重新開局</button>
+  <button id="clearCodexBtn" class="ui-btn" style="width:100%;margin-top:8px;color:var(--bad);border-color:var(--bad);">🗑️ 一鍵清除跨局圖鑑</button>
+
+</div>
+
+<!-- 開局校卡（香港中學學生證樣式） -->
+<div id="onboardWrap" class="onboard-wrap open">
+  <div class="id-card">
+    <div class="id-header">
+      <div class="id-school"><div class="id-crest">🎓</div><div class="id-school-txt"><strong>香港中學學生證</strong><span>HKDSE STUDENT ID · v10.0</span></div></div>
+      <span class="id-year">2020–2026</span>
+    </div>
+    <div class="id-body">
+      <div class="id-row">
+        <label class="id-label" for="obName"><span>學生姓名 STUDENT NAME</span><span style="color:#94a3b8;font-weight:600;">左側即時預覽立繪</span></label>
+        <input id="obName" class="id-input" type="text" maxlength="12" value="Alex" placeholder="請輸入學生姓名" />
+      </div>
+      <div class="id-row">
+        <span class="id-label">性別 GENDER</span>
+        <div class="id-seg" id="obGenderSeg"><button type="button" class="id-btn active" data-val="male">👦 男生</button><button type="button" class="id-btn" data-val="female">👧 女生</button></div>
+      </div>
+      <div class="id-row">
+        <span class="id-label">家庭背景 BACKGROUND</span>
+        <div class="id-seg" id="obBgSeg"><button type="button" class="id-btn active" data-val="normal">🏡 小康</button><button type="button" class="id-btn" data-val="tiger">🐯 虎媽</button><button type="button" class="id-btn" data-val="grassroots">🔥 基層</button></div>
+        <div class="id-hint" id="obBgHint">普通模式：開局 $1,200，資源與壓力均衡。</div>
+      </div>
+      <div class="id-row">
+        <span class="id-label">遊玩模式 MODE</span>
+        <div class="id-seg" id="obModeSeg"><button type="button" class="id-btn active" data-val="normal">📘 普通模式</button><button type="button" class="id-btn" data-val="challenge">🎯 挑戰模式</button></div>
+      </div>
+      <button id="obConfirmBtn" class="id-submit">領取校卡・正式入學 →</button>
+    </div>
+    <div class="id-footer"><span>NO. HKDSE-2026-001</span><span>⚙️ 可隨時於右上角調整設定</span></div>
+  </div>
+</div>
+
+<!-- 挑戰模式：人生目標卡 3 選 1 -->
+<div id="goalWrap" class="onboard-wrap">
+  <div class="goal-panel">
+    <h2>🎯 抽取本局人生目標卡（3 選 1）</h2>
+    <div class="goal-sub">系統已按你的性別與家庭背景，從 16 項分級挑戰中隨機抽取 3 項目標。成功達成後，下載的「2026 放榜人生卡（PNG）」右上角將自動加蓋專屬<strong>金色榮譽印章</strong>。</div>
+    <div id="goalGrid" class="goal-grid"></div>
+  </div>
 </div>
 
 <script>
@@ -229,7 +325,7 @@ bgmBtn.onclick=()=>{const o=AudioEngine.toggleBgm();bgmBtn.textContent=o?"🎵 �
 sfxBtn.onclick=()=>{const o=AudioEngine.toggleSfx();sfxBtn.textContent=o?"🔔 音效：開":"🔔 音效：關";sfxBtn.classList.toggle("active-toggle",o);if(o)AudioEngine.playSfx("click");};
 document.getElementById("volSlider").oninput=e=>AudioEngine.setVolume(Number(e.target.value)/100);
 
-const VN=(()=>{let curBg="",useA=true,typeTimer=null,fullText="";const bgA=document.getElementById("vnBgA"),bgB=document.getElementById("vnBgB"),cL=document.getElementById("charLeft"),cR=document.getElementById("charRight"),fxEl=document.getElementById("vnFx"),spkEl=document.getElementById("vnSpeaker"),txtEl=document.getElementById("vnText"),cache={};function resolveImg(base,exts,cb){if(cache[base]!==undefined){cb(cache[base]);return;}let i=0;function nxt(){if(i>=exts.length){cache[base]=null;cb(null);return;}const u=`images/${base}.${exts[i++]}`,im=new Image();im.onload=()=>{cache[base]=u;cb(u);};im.onerror=nxt;im.src=u;}nxt();}function setScene(n,fx=""){fxEl.className="vn-fx"+(fx?` ${fx}`:"")+(state&&state.wellbeing<25?" fx-burnout":"");if(n===curBg)return;curBg=n;resolveImg(n,["jpg","png","webp","jpeg"],u=>{const s=useA?bgA:bgB,h=useA?bgB:bgA;useA=!useA;if(u){s.style.backgroundImage=`url("${u}")`;s.classList.add("show");h.classList.remove("show");}else{s.classList.remove("show");h.classList.remove("show");}});}function setMC(tired=false){resolveImg(tired?"char_mc_tired":"char_mc",["png","webp"],u=>{if(u){cL.src=u;cL.classList.add("show");cL.classList.remove("tired-fx");}else if(tired){resolveImg("char_mc",["png","webp"],u2=>{if(u2){cL.src=u2;cL.classList.add("show","tired-fx");}else cL.classList.remove("show");});}else cL.classList.remove("show");});}function setNPC(n,fr=true){if(!n){cR.classList.remove("show");cL.classList.remove("dim");return;}resolveImg(n,["png","webp"],u=>{if(u){cR.src=u;cR.classList.add("show");cL.classList.toggle("dim",fr);cR.classList.toggle("dim",!fr);}else{cR.classList.remove("show");cL.classList.remove("dim");}});}function say(spk,txt,st=""){spkEl.textContent=spk;spkEl.className="vn-speaker"+(st?` ${st}`:"");if(typeTimer)clearInterval(typeTimer);fullText=txt;txtEl.textContent="";let i=0;typeTimer=setInterval(()=>{txtEl.textContent=fullText.slice(0,++i);if(i>=fullText.length){clearInterval(typeTimer);typeTimer=null;}},16);}document.getElementById("vnDialogue").onclick=()=>{if(typeTimer){clearInterval(typeTimer);typeTimer=null;txtEl.textContent=fullText;}};return{setScene,setMC,setNPC,say};})();
+const VN=(()=>{let curBg="",useA=true,typeTimer=null,fullText="";const bgA=document.getElementById("vnBgA"),bgB=document.getElementById("vnBgB"),cL=document.getElementById("charLeft"),cR=document.getElementById("charRight"),fxEl=document.getElementById("vnFx"),spkEl=document.getElementById("vnSpeaker"),txtEl=document.getElementById("vnText"),cache={};function resolveImg(base,exts,cb){if(cache[base]!==undefined){cb(cache[base]);return;}let i=0;function nxt(){if(i>=exts.length){cache[base]=null;cb(null);return;}const u=`images/${base}.${exts[i++]}`,im=new Image();im.onload=()=>{cache[base]=u;cb(u);};im.onerror=nxt;im.src=u;}nxt();}function setScene(n,fx=""){fxEl.className="vn-fx"+(fx?` ${fx}`:"")+(state&&state.wellbeing<25?" fx-burnout":"");if(n===curBg)return;curBg=n;resolveImg(n,["jpg","png","webp","jpeg"],u=>{const s=useA?bgA:bgB,h=useA?bgB:bgA;useA=!useA;if(u){s.style.backgroundImage=`url("${u}")`;s.classList.add("show");h.classList.remove("show");}else{s.classList.remove("show");h.classList.remove("show");}});}function setMC(tired=false){const f=state&&state.gender==="female",base=f?"char_mc_f":"char_mc",tBase=f?"char_mc_f_tired":"char_mc_tired";resolveImg(tired?tBase:base,["png","webp"],u=>{if(u){cL.src=u;cL.classList.add("show");cL.classList.remove("tired-fx");}else if(tired){resolveImg(base,["png","webp"],u2=>{if(u2){cL.src=u2;cL.classList.add("show","tired-fx");}else cL.classList.remove("show");});}else cL.classList.remove("show");});}function setNPC(n,fr=true){if(!n){cR.classList.remove("show");cL.classList.remove("dim");return;}const f=state&&state.gender==="female",mapped=f?(n==="char_long"?"char_bestie":n==="char_crush"?"char_crush_m":n):n;resolveImg(mapped,["png","webp"],u=>{if(u){cR.src=u;cR.classList.add("show");cL.classList.toggle("dim",fr);cR.classList.toggle("dim",!fr);}else{cR.classList.remove("show");cL.classList.remove("dim");}});}function say(spk,txt,st=""){spkEl.textContent=spk;spkEl.className="vn-speaker"+(st?` ${st}`:"");if(typeTimer)clearInterval(typeTimer);fullText=txt;txtEl.textContent="";let i=0;typeTimer=setInterval(()=>{txtEl.textContent=fullText.slice(0,++i);if(i>=fullText.length){clearInterval(typeTimer);typeTimer=null;}},16);}document.getElementById("vnDialogue").onclick=()=>{if(typeTimer){clearInterval(typeTimer);typeTimer=null;txtEl.textContent=fullText;}};return{setScene,setMC,setNPC,say};})();
 
 const AVAILABLE_ELECTIVES=["Physics","Chemistry","Biology","Economics","BAFS","History","Geography","ICT"];
 const SUBJ_CAT={Physics:"sci",Chemistry:"sci",Biology:"sci",ICT:"sci",Economics:"biz",BAFS:"biz",History:"lang",Geography:"lang"};
@@ -325,28 +421,140 @@ const activeSubjects=()=>["CHI","ENG","MATH",...state.electives];
 const avgStudy=()=>{const k=activeSubjects();return k.reduce((a,x)=>a+(state.subjects[x]||0),0)/k.length;};
 const getStudyLabel=s=>s>=82?"頂尖摘星級":s>=66?"八大競爭級":s>=50?"聯招邊緣":s>=34?"專上水平":"基礎警戒";
 const isSenior=()=>state.termIndex>=6;
-const rawToLevel=r=>r>=86?7:r>=76?6:r>=66?5:r>=54?4:r>=42?3:r>=28?2:r>=15?1:0;
+const rawToLevel=r=>r>=95?7:r>=85?6:r>=75?5:r>=63?4:r>=50?3:r>=35?2:r>=18?1:0;
 const lvlStr=l=>["U","1","2","3","4","5","5*","5**"][l];
 const pts7=l=>l,pts85=l=>[0,1,2,3,4,5.5,7.0,8.5][l];
 const getWeakest=s=>activeSubjects().reduce((m,k)=>s.subjects[k]<s.subjects[m]?k:m,"ENG");
 
-function addOne(s,k,delta){let d=delta;if(d>0){if(s.wellbeing<25){s.subjects[k]=clamp(s.subjects[k]-1.5,5,105);AudioEngine.playSfx("warn");return"你太過疲憊，越溫越混亂，原本記熟的內容反而模糊了！";}if(s.wellbeing<40)d*=.4;if(s.affinity[k]==="high")d*=1.15;else if(s.affinity[k]==="low"){d*=.75;s.wellbeing=clamp(s.wellbeing-1.5,0,100);}}s.subjects[k]=clamp((s.subjects[k]||20)+d,5,105);return"";}
+function addOne(s,k,delta){let d=delta;if(d>0){if(s.wellbeing<25){s.subjects[k]=clamp(s.subjects[k]-1.5,5,105);AudioEngine.playSfx("warn");return"你太過疲憊，越溫越混亂，原本記熟的內容反而模糊了！";}d*=0.76;if(s.bg==="grassroots")d*=0.88;if(s.wellbeing<40)d*=.4;if(s.affinity[k]==="high")d*=1.15;else if(s.affinity[k]==="low"){d*=.75;s.wellbeing=clamp(s.wellbeing-1.5,0,100);}}const hi=s.bg==="grassroots"?91:105;s.subjects[k]=clamp((s.subjects[k]||20)+d,5,hi);return"";}
 function addSubj(s,m){let w="";for(const k of Object.keys(m)){if(k==="ALL")activeSubjects().forEach(a=>{const r=addOne(s,a,m[k]);if(r)w=r;});else if(k==="ELEC")s.electives.forEach(e=>{const r=addOne(s,e,m[k]);if(r)w=r;});else if(s.subjects[k]!==undefined){const r=addOne(s,k,m[k]);if(r)w=r;}}return w;}
 
-const MICRO_EVENTS=[
-{bg:"bg_bedroom",fx:"fx-rain",npc:"",spk:"清晨窗外",title:"M1｜八號風球奇蹟",desc:"「清晨六點半掛起八號風球，多出一整天不用上學的假期。」",choices:[{text:"關掉鬧鐘徹底補眠，享受風假",fn:s=>{s.wellbeing+=7;addSubj(s,{ALL:-.5});return"睡到中午精神飽滿，但溫習進度稍落後。";}},{text:"趁家裡安靜溫習中英文課本與生字",fn:s=>{const w=addSubj(s,{CHI:2.2,ENG:2.5});s.apt.lang+=2;s.wellbeing-=5;return w||"在雨聲中打穩了語文基礎。";}}]},
-{bg:"bg_cafe",npc:"char_long",spk:"阿朗",title:"M2｜小息小賣部搶食",desc:"「鐘聲一響，阿朗拉著你衝落樓下買熱辣辣的魚蛋燒賣！」",choices:[{text:"跟阿朗排隊買魚蛋燒賣邊食邊傾偈（$30）",fn:s=>{s.wellbeing+=6;addSubj(s,{ALL:-.4});s.money=Math.max(0,s.money-30);return"小食撐過沉悶雙連堂，心情輕鬆。";}},{text:"省下零用錢，回座位做兩條數學題",fn:s=>{const w=addSubj(s,{MATH:2.8});s.apt.sci+=2;s.wellbeing-=4;return w||"把握零碎時間練了數理手感。";}}]},
-{bg:"bg_corridor",npc:"char_long",spk:"學會攤位",title:"M3｜辯論隊與奧數小組招募",desc:"「午休走廊擺滿攤位，英文辯論隊和奧數 STEM 小組同時向你招手。」",choices:[{text:"加入英文辯論隊，訓練即席演講",fn:s=>{const w=addSubj(s,{ENG:3.2,CHI:1.5});s.apt.lang+=3;s.wellbeing-=5;return w||"英文表達與語文思維大有長進！";}},{text:"加入奧數與 STEM 小組，鑽研數理",fn:s=>{const w=addSubj(s,{MATH:3.2});s.apt.sci+=3;s.wellbeing-=5;return w||"數理推導能力大幅提升。";}}]},
-{bg:"bg_classroom_day",npc:"",spk:"午後課室",title:"M4｜夏日課室冷氣大戰",desc:"「午後冷氣開得像雪櫃，粉筆聲成了催眠曲，眼皮越來越重。」",choices:[{text:"趴在臂彎小睡十分鐘，醒來補抄筆記",fn:s=>{s.wellbeing+=6;addSubj(s,{CHI:-.8,MATH:-.8});return"補眠令下午精神好些，但漏聽關鍵推導。";}},{text:"寫筆記保持清醒聽完商業／通識課",fn:s=>{const w=addSubj(s,{CHI:1.6,MATH:1.6});s.apt.biz+=3;s.wellbeing-=5;return w||"抄滿整頁筆記並培養了商業觸覺。";}}]},
-{bg:"bg_classroom_eve",npc:"char_long",spk:"阿朗",title:"M5｜課後留堂操卷",desc:"「黃昏陽光斜射進課室，阿朗約你留下計時做數學歷屆試題。」",choices:[{text:"留校跟阿朗計時做完數學卷",fn:s=>{const w=addSubj(s,{MATH:3.2});s.wellbeing-=6;return w||"摸清了數學出題節奏。";}},{text:"先回家吃頓熱飯，週末再做",fn:s=>{s.wellbeing+=6;addSubj(s,{MATH:-.6});return"提早回家舒緩疲勞。";}}]},
-{bg:"bg_classroom_day",npc:"char_misschan",spk:"Miss Chan",title:"M6｜突擊英文小組討論（Oral）",desc:"「英文堂分組 Group Discussion，同組有一位全程搶咪的『霸咪王』。」",choices:[{text:"禮貌打斷並主導話題（考驗英文底子）",fn:s=>{if(s.subjects.ENG>=42){addSubj(s,{ENG:3.5});s.npc.teacher+=4;s.wellbeing-=4;return"流利控場獲 Miss Chan 大讚，ENG 明顯突破！";}addSubj(s,{ENG:1.2});s.wellbeing-=9;return"壓力下有點語塞，非常緊張。";}},{text:"退一步做總結者，穩妥補充重點",fn:s=>{addSubj(s,{ENG:1.8});s.wellbeing-=2;return"穩保了基本分與心態。";}}]},
-{bg:"bg_bedroom",npc:"",spk:"深夜書檯",title:"M7｜中文十二篇範文限時默寫",desc:"「明早突擊默寫《岳陽樓記》加《出師表》，今晚還有選修科功課。」",choices:[{text:"熬夜死背範文與語譯，保中文不失分",fn:s=>{const w=addSubj(s,{CHI:3.4,ELEC:-.6});s.wellbeing-=9;return w||"穩拿中文高分，但黑眼圈極深。";}},{text:"只背核心名句，留精力做選修功課",fn:s=>{const w=addSubj(s,{ELEC:2.2,CHI:-.5});s.wellbeing-=3;return w||"保住選修進度，中文默書失了幾分。";}}]},
-{bg:"bg_hall",npc:"",spk:"期中測驗",title:"M8｜數學 Paper 2 MC 時間陷阱",desc:"「數學 MC 做到第 30 題只剩十五分鐘，後面還有十五條長運算。」",choices:[{text:"果斷跳過難題，先拿穩分數再回頭",fn:s=>{const w=addSubj(s,{MATH:3.0});s.wellbeing-=3;return w||"策略性跳題保住高準確率！";}},{text:"不甘心放棄，逐條硬算到底",fn:s=>{const w=addSubj(s,{MATH:1.2});s.wellbeing-=8;return w||"卡在難題耗盡時間，最後只能亂撞。";}}]},
-{bg:"bg_hall",npc:"",spk:"早會禮堂",title:"M9｜早會禮堂致辭",desc:"「禮堂悶熱，校長致辭講足半小時，大家站得雙腳發軟。」",choices:[{text:"趁站立時在心裡默背英文生字與句型",fn:s=>{const w=addSubj(s,{ENG:2.6});s.wellbeing-=4;return w||"把零碎時間用來救英文。";}},{text:"索性放空思緒讓腦袋休息半小時",fn:s=>{s.wellbeing+=6;addSubj(s,{ENG:-.4});return"難得的放空令你神清氣爽。";}}]},
-{bg:"bg_classroom_day",npc:"char_misschan",spk:"選修大測",title:"M10｜選修科跨課題大測",desc:"「選修科老師突然派出橫跨中四與中五課題的綜合大測。」",choices:[{text:"全力梳理概念圖，補齊跨課題漏洞",fn:s=>{const w=addSubj(s,{ELEC:3.0,ENG:-.5});s.wellbeing-=6;return w||"選修科實力大幅鞏固。";}},{text:"按平時記憶應試，維持正常作息",fn:s=>{s.wellbeing+=3;addSubj(s,{ELEC:.8});return"保住作息節奏，成績中規中矩。";}}]},
-{bg:"bg_mtr",fx:"fx-rain",npc:"",spk:"港鐵月台",title:"M11｜放學突遇黑雨",desc:"「放學傾盆大雨，你被困在港鐵月台四十分鐘。」",choices:[{text:"坐在長椅溫習中英文錯題本",fn:s=>{const w=addSubj(s,{CHI:2.0,ENG:2.2});s.wellbeing-=4;return w||"等雨的四十分鐘核心科更穩了。";}},{text:"買杯熱飲看雨發呆放空（$40）",fn:s=>{s.wellbeing+=7;s.money=Math.max(0,s.money-40);return"喝完熱飲煩躁散去不少。";}}]},
-{bg:"bg_studyroom",npc:"char_long",spk:"考前備戰",title:"M12｜考前最後一週對答案群組",desc:"「公開試前夕，同學們在群組熱烈估題與互相打聽進度。」",choices:[{text:"戴耳機屏蔽群組，專攻自己最弱一科",fn:s=>{const wk=getWeakest(s);const w=addSubj(s,{[wk]:3.2});s.wellbeing+=2;return w||`專攻弱項【${SUBJ_NAME[wk]}】，不被焦慮左右。`;}},{text:"加入討論跟大家互相打氣吐苦水",fn:s=>{s.wellbeing+=5;addSubj(s,{ALL:-.3});return"知道大家在同一條船上安心不少。";}}]}
+const CODEX_ENDINGS=[
+{id:"super",name:"👑 超級狀元",hint:"絕不退縮的六科滿分傳說"},
+{id:"top",name:"🏆 應屆狀元",hint:"站在全港考生金字塔頂端"},
+{id:"cuhk_sndas",name:"🌟 中大保送",hint:"在名氣與學業間取得奇蹟平衡"},
+{id:"nvda_offer",name:"📈 少年股神",hint:"在千億市值波動中全身而退"},
+{id:"top3",name:"🏛️ 三大入場券",hint:"踏入全港競爭最激烈的三大校園"},
+{id:"ugc8",name:"🎓 八大圓夢",hint:"順利取得八大資助學士入場券"},
+{id:"self_fin",name:"🏫 自資新路",hint:"換一條跑道，依然直通學士學位"},
+{id:"asso_hd",name:"📘 二加二逆轉",hint:"兩年後靠 GPA 再戰八大高年級"},
+{id:"retake",name:"🔄 自修再戰",hint:"一次放榜，並不是青春的終點"},
+{id:"wipeout",name:"💔 排位滑鐵盧",hint:"過分進取的排位博弈代價"},
+{id:"expelled_f",name:"🌧️ 星途落幕",hint:"魚與熊掌未能兼得的隱藏終局"},
+{id:"expelled_m",name:"📉 爆倉青春",hint:"槓桿與僥倖心態的最終代價"},
+{id:"harvard",name:"🏛️ 哈佛奇蹟",hint:"通過隱形富豪好友的終極考驗"},
+{id:"author_meta",name:"💻 代碼覺醒",hint:"打破第四面牆並逃離作者劇本"}
 ];
+const CODEX_BADGES=[
+{id:"a1_sniper",name:"🎯 一擊即中",hint:"JUPAS 憑 Band A1 首志願直接錄取"},
+{id:"a3_saver",name:"🛟 穩陣水泡",hint:"Band A1、A2 落空，全靠 Band A3 保底"},
+{id:"drop_smart",name:"✂️ 及時止蝕",hint:"3X 中途 Drop 科轉 2X，最終成功入八大"},
+{id:"iron_3x",name:"🔥 鐵血三選",hint:"全程 3X 絕不 Drop 科並成功入三大"},
+{id:"no_burnout",name:"🛡️ 心態大師",hint:"六年 12 學期零次崩潰"},
+{id:"grassroots_win",name:"💼 寒門逆襲",hint:"地獄模式（基層兼職）成功考入八大"},
+{id:"tiger_top3",name:"🐯 虎口餘生",hint:"困難模式（高壓虎媽）成功考入三大"},
+{id:"rich_grad",name:"💰 精打細算",hint:"放榜結算時身上仍剩餘 $3,000 以上"},
+{id:"love_ugc",name:"💗 八大之約",hint:"拍拖且感情穩定 ≥ 70，成功入八大"},
+{id:"breakup_win",name:"🍂 體面告別",hint:"經歷考前分手仍撐過 DSE 並入八大"},
+{id:"focus_top3",name:"🎧 心無旁騖",hint:"中三舞會婉拒心動，專心備戰並入三大"},
+{id:"all_npc",name:"🤝 滿堂貴人",hint:"單局內好友、Miss Chan、輔導老師均達 35+"},
+{id:"sec_harvard",name:"💎 隱形富豪的考驗",hint:"於放榜後觸發好友 100 好感隱藏反轉",secret:true},
+{id:"sec_author",name:"🧱 打破第四面牆",hint:"於放榜後觸發異性師長 100 好感作者反轉",secret:true}
+];
+function showCodexToast(msg,delay=0){
+  setTimeout(()=>{
+    const wrap=document.getElementById("toastStack");if(!wrap)return;
+    const el=document.createElement("div");el.className="toast-item";el.textContent=msg;
+    wrap.appendChild(el);
+    setTimeout(()=>el.remove(),3600);
+  },delay);
+}
+const Codex=(()=>{
+  const KEY="dse_v9_codex";
+  function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");return{endings:d.endings||[],badges:d.badges||[],offers:d.offers||{}};}catch(_){return{endings:[],badges:[],offers:{}};}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(_){}}
+  function unlock(endId,badgeIds=[],offer=null){
+    const d=load(),newly=[];
+    if(endId&&!d.endings.includes(endId)){
+      d.endings.push(endId);
+      const e=CODEX_ENDINGS.find(x=>x.id===endId);
+      newly.push(`🏆 解鎖新結局：${e?e.name:endId}`);
+    }
+    badgeIds.forEach(b=>{
+      if(b&&!d.badges.includes(b)){
+        d.badges.push(b);
+        const bg=CODEX_BADGES.find(x=>x.id===b);
+        newly.push(`🏅 解鎖新徽章：${bg?bg.name:b}`);
+      }
+    });
+    if(offer&&offer.code){
+      const isNew=!d.offers[offer.code];
+      d.offers[offer.code]=Math.max(d.offers[offer.code]||0,typeof offer.fw==="number"?offer.fw:1);
+      if(isNew)newly.push(`🏛️ 點亮新 Offer：${offer.uni.split(" ")[0]} ${offer.name}`);
+    }
+    save(d);
+    newly.forEach((m,i)=>showCodexToast(m,i*380));
+  }
+  return{load,unlock};
+})();
+function renderCodex(tab="endings"){
+  const d=Codex.load();
+  document.getElementById("cxEndCnt").textContent=`(${d.endings.length}/${CODEX_ENDINGS.length})`;
+  document.getElementById("cxBdgCnt").textContent=`(${d.badges.length}/${CODEX_BADGES.length})`;
+  document.getElementById("cxOffCnt").textContent=`(${Object.keys(d.offers).length}/${JUPAS_DB.length})`;
+  document.querySelectorAll(".codex-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  const body=document.getElementById("codexBody");
+  if(tab==="endings"){
+    body.innerHTML=`<div class="codex-grid">${CODEX_ENDINGS.map(e=>{const u=d.endings.includes(e.id);return`<div class="codex-card ${u?"unlocked":"locked"}"><strong>${u?e.name:"🔒 ？？？"}</strong>${e.hint}</div>`;}).join("")}</div>`;
+  }else if(tab==="badges"){
+    body.innerHTML=`<div class="codex-grid">${CODEX_BADGES.map(b=>{const u=d.badges.includes(b.id);if(b.secret&&!u)return`<div class="codex-card secret"><strong>🔒 ？？？</strong>？？？</div>`;return`<div class="codex-card ${u?"unlocked":"locked"}"><strong>${u?b.name:"🔒 ？？？"}</strong>${b.hint}</div>`;}).join("")}</div>`;
+  }else{
+    const unis=[...new Set(JUPAS_DB.map(p=>p.uni))];
+    body.innerHTML=`<div style="max-height:54vh;overflow-y:auto;padding-right:4px;">${unis.map(u=>{const ps=JUPAS_DB.filter(p=>p.uni===u),cnt=ps.filter(p=>d.offers[p.code]).length;return`<div class="uni-group"><div class="uni-head">${u}（${cnt}/${ps.length}）</div><div class="offer-pills">${ps.map(p=>`<span class="offer-pill ${d.offers[p.code]?"unlocked":""}">${d.offers[p.code]?"✅ ":""}${p.name}</span>`).join("")}</div></div>`;}).join("")}</div>`;
+  }
+}
+const JUNIOR_POOL=[
+{id:"M1",bg:"bg_bedroom",fx:"fx-rain",npc:"",spk:"清晨窗外",title:"八號風球奇蹟",desc:"「清晨六點半掛起八號風球，多出一整天不用上學的假期。」",choices:[{text:"關掉鬧鐘徹底補眠，享受風假",fn:s=>{s.wellbeing+=7;addSubj(s,{ALL:-.5});return"睡到中午精神飽滿，但溫習進度稍落後。";}},{text:"趁家裡安靜溫習中英文課本與生字",fn:s=>{const w=addSubj(s,{CHI:2.2,ENG:2.5});s.apt.lang+=2;s.wellbeing-=5;return w||"在雨聲中打穩了語文基礎。";}}]},
+{id:"M2",bg:"bg_cafe",npc:"char_long",spk:"阿朗",title:"小息小賣部搶食",desc:"「鐘聲一響，阿朗拉著你衝落樓下買熱辣辣的魚蛋燒賣！」",choices:[{text:"跟阿朗排隊買魚蛋燒賣邊食邊傾偈（$30）",fn:s=>{s.wellbeing+=6;addSubj(s,{ALL:-.4});s.money=Math.max(0,s.money-30);return"小食撐過沉悶雙連堂，心情輕鬆。";}},{text:"省下零用錢，回座位做兩條數學題",fn:s=>{const w=addSubj(s,{MATH:2.8});s.apt.sci+=2;s.wellbeing-=4;return w||"把握零碎時間練了數理手感。";}}]},
+{id:"M3",bg:"bg_corridor",npc:"char_long",spk:"學會攤位",title:"辯論隊與奧數小組招募",desc:"「午休走廊擺滿攤位，英文辯論隊和奧數 STEM 小組同時向你招手。」",choices:[{text:"加入英文辯論隊，訓練即席演講",fn:s=>{const w=addSubj(s,{ENG:3.2,CHI:1.5});s.apt.lang+=3;s.wellbeing-=5;return w||"英文表達與語文思維大有長進！";}},{text:"加入奧數與 STEM 小組，鑽研數理",fn:s=>{const w=addSubj(s,{MATH:3.2});s.apt.sci+=3;s.wellbeing-=5;return w||"數理推導能力大幅提升。";}}]},
+{id:"M4",bg:"bg_classroom_day",npc:"",spk:"午後課室",title:"夏日課室冷氣大戰",desc:"「午後冷氣開得像雪櫃，粉筆聲成了催眠曲，眼皮越來越重。」",choices:[{text:"趴在臂彎小睡十分鐘，醒來補抄筆記",fn:s=>{s.wellbeing+=6;addSubj(s,{CHI:-.8,MATH:-.8});return"補眠令下午精神好些，但漏聽關鍵推導。";}},{text:"寫筆記保持清醒聽完商業／通識課",fn:s=>{const w=addSubj(s,{CHI:1.6,MATH:1.6});s.apt.biz+=3;s.wellbeing-=5;return w||"抄滿整頁筆記並培養了商業觸覺。";}}]},
+{id:"M5",bg:"bg_classroom_eve",npc:"char_long",spk:"阿朗",title:"課後留堂操卷",desc:"「黃昏陽光斜射進課室，阿朗約你留下計時做數學歷屆試題。」",choices:[{text:"留校跟阿朗計時做完數學卷",fn:s=>{const w=addSubj(s,{MATH:3.2});s.wellbeing-=6;return w||"摸清了數學出題節奏。";}},{text:"先回家吃頓熱飯，週末再做",fn:s=>{s.wellbeing+=6;addSubj(s,{MATH:-.6});return"提早回家舒緩疲勞。";}}]},
+{id:"M6",bg:"bg_classroom_day",npc:"char_misschan",spk:"Miss Chan",title:"突擊英文小組討論（Oral）",desc:"「英文堂分組 Group Discussion，同組有一位全程搶咪的『霸咪王』。」",choices:[{text:"禮貌打斷並主導話題（考驗英文底子）",fn:s=>{if(s.subjects.ENG>=42){addSubj(s,{ENG:3.5});s.npc.teacher+=4;s.wellbeing-=4;return"流利控場獲 Miss Chan 大讚，ENG 明顯突破！";}addSubj(s,{ENG:1.2});s.wellbeing-=9;return"壓力下有點語塞，非常緊張。";}},{text:"退一步做總結者，穩妥補充重點",fn:s=>{addSubj(s,{ENG:1.8});s.wellbeing-=2;return"穩保了基本分與心態。";}}]},
+{id:"J1",bg:"bg_classroom_day",npc:"char_long",spk:"宗教堂",title:"✝️ 宗教堂：黃牧師「即刻打救你」",desc:"「宗教堂上，阿朗突然拋出歪理同阿 Sir 辯論，激到阿 Sir 語塞拎住本厚聖經拍頭大叫『即刻打救你！罰抄新約加舊約！』混亂間仲差啲連累你一齊被『綁十字架示眾』！」",choices:[{text:"用文言文金句幫口打圓場，化解危機",fn:s=>{const w=addSubj(s,{CHI:3.2});s.apt.lang+=3;s.npc.teacher+=4;s.wellbeing-=4;return w||"文采飛揚令阿 Sir 息怒，中文語感大進！";}},{text:"喺後面笑到拍檯兼幫阿朗代抄半本舊約",fn:s=>{s.npc.classmate+=10;s.wellbeing+=8;addSubj(s,{CHI:1.0});return"笑到肚痛，友誼瞬間升溫！";}}]},
+{id:"J2",bg:"bg_classroom_day",npc:"char_long",spk:"綜合科學堂",title:"🧪 科學堂「爆試管」紫色濃煙",desc:"「IS 堂做實驗，阿朗自稱化學天才把兩種未知溶液一口氣倒落試管，結果『嘭』一聲噴出紫色濃煙，成個 Lab 警鐘大響！」",choices:[{text:"冷靜寫低反應筆記幫阿 Sir 善後",fn:s=>{const w=addSubj(s,{MATH:2.8});s.apt.sci+=3;s.wellbeing-=5;return w||"臨危不亂整理實驗數據，理科思維大增。";}},{text:"帶頭拉全組衝出走廊大叫「走鬼呀！」",fn:s=>{s.wellbeing+=9;s.npc.classmate+=6;s.npc.teacher=Math.max(0,s.npc.teacher-3);return"成了全級最難忘的爆笑回憶！";}}]},
+{id:"J3",bg:"bg_classroom_day",npc:"char_long",spk:"英文測驗",title:"📖 拎錯「歷史書」出貓大災難",desc:"「英文短文測驗，阿朗鬼祟喺枱底打開書偷抄，點知太緊張竟然拎錯本《世界歷史》當英文書狂抄，將『工業革命』同『拿破崙』寫落英文卷，監考老師行過忍唔住笑出聲兼當場斷正！」",choices:[{text:"極速寫完自己份卷，事後幫阿朗補底英文",fn:s=>{const w=addSubj(s,{ENG:3.4});s.apt.lang+=3;s.wellbeing-=4;return w||"自己穩拿高分，英文實力明顯進步！";}},{text:"忍笑忍到內傷，放學陪阿朗留堂罰抄講義氣",fn:s=>{s.npc.classmate+=10;s.wellbeing+=7;addSubj(s,{ENG:1.0});return"患難見真情，笑足成個禮拜！";}}]},
+{id:"J4",bg:"bg_corridor",npc:"char_long",spk:"小賣部走廊",title:"🍡 小賣部「燒賣期貨」黑市風雲",desc:"「小息得 15 分鐘，秘製辣魚蛋排長龍，有高年級師兄竟在走廊搞『代排跑腿費』炒高一倍價錢！」",choices:[{text:"計好邊際利潤，組隊反搶代排市場賺零用",fn:s=>{s.money+=250;const w=addSubj(s,{MATH:2.0});s.apt.biz+=3;s.wellbeing-=5;return w||"靠商業頭腦輕鬆賺到 $250 零用錢！";}},{text:"九秒九衝落樓排頭位歎熱辣辣燒賣（$35）",fn:s=>{s.money=Math.max(0,s.money-35);s.wellbeing+=9;return"食到熱辣辣燒賣，心情大好！";}}]},
+{id:"J5",bg:"bg_hall",npc:"char_misschan",spk:"朗誦特訓",title:"🎭 朗誦節「眼神交戲」魔鬼特訓",desc:"「中文老師揀咗你代表班參加校際朗誦節，要求你背古詩時要『有咁誇張得咁誇張』，連眉頭同眼神都要交足戲！」",choices:[{text:"拋開偶包七情上面朗誦，奪得全場掌聲",fn:s=>{const w=addSubj(s,{CHI:3.5});s.apt.lang+=3;s.wellbeing-=5;return w||"投入演繹令你徹底領悟古詩意境！";}},{text:"保持低調平淡讀完就算，留返精力溫書",fn:s=>{addSubj(s,{CHI:1.5});s.wellbeing+=5;return"平穩過關，保住了體力與心態。";}}]},
+{id:"J6",bg:"bg_classroom_day",npc:"char_long",spk:"數學大測",title:"📐 數學測驗：「計數機 RAD 魔咒」",desc:"「三角函數大測做到一半，你按部計數機計三角形內角竟計出 -0.84 度！望向阿朗見佢照寫落答題紙，你先驚覺計數機被整蠱偷偷轉咗做 RAD（弧度）！」",choices:[{text:"冷靜清機轉返 DEG 重計，順便用眼神瘋狂暗示阿朗自救",fn:s=>{const w=addSubj(s,{MATH:3.4});s.apt.sci+=3;s.npc.classmate+=5;s.wellbeing-=5;return w||"及時發現陷阱兼救返阿朗一命，數學大進！";}},{text:"以為係老師陷阱題，靠純幾何手算硬爆過去",fn:s=>{const ex=s.subjects.MATH>=35?1.5:0;const w=addSubj(s,{MATH:2.0+ex});s.wellbeing-=7;return w||(ex?"硬算竟意外領悟幾何規律！":"算到頭昏腦脹總算寫完。");}}]},
+{id:"J7",bg:"bg_cafe",npc:"char_long",spk:"旺角信和",title:"🛍️ 旺角信和「絕版筆記 vs 一番賞」",desc:"「週末行旺角信和，左邊是師兄放售的名校英文神級筆記，右邊是限時動漫／偶像一番賞抽獎。」",choices:[{text:"咬牙買低二手神級筆記精讀（$120）",fn:s=>{s.money=Math.max(0,s.money-120);const w=addSubj(s,{ENG:3.2});s.apt.biz+=2;s.wellbeing-=3;return w||"物超所值，英文筆記令你茅塞頓開！";}},{text:"一於抽番兩發獎勵自己，開心大過天（$150）",fn:s=>{s.money=Math.max(0,s.money-150);s.wellbeing+=11;s.npc.classmate+=6;return"抽中心頭好，壓力瞬間清零！";}}]},
+{id:"J8",bg:"bg_classroom_day",fx:"fx-rain",npc:"char_long",spk:"暴雨自修",title:"🃏 暴雨 PE 堂變「班房賭聖局」",desc:"「本來跑 9 分鐘耐力跑，突然紅雨改留班房自修。老師唔喺度，全班瞬間分為『後排開 Uno』同『前排秘密操卷』兩大陣營。」",choices:[{text:"落後排做「班房賭聖」，笑足兩堂",fn:s=>{s.wellbeing+=10;s.npc.classmate+=6;return"同全班玩到癲，身心大回血！";}},{text:"戴耳機坐前排無視喧鬧，極速清晒主科功課",fn:s=>{const w=addSubj(s,{CHI:1.5,ENG:1.5,MATH:1.5});s.wellbeing-=5;return w||"在喧鬧中練出超強專注力！";}}]}
+];
+
+const SENIOR_POOL=[
+{id:"M7",bg:"bg_bedroom",npc:"",spk:"深夜書檯",title:"中文十二篇範文限時默寫",desc:"「明早突擊默寫《岳陽樓記》加《出師表》，今晚還有選修科功課。」",choices:[{text:"熬夜死背範文與語譯，保中文不失分",fn:s=>{const w=addSubj(s,{CHI:3.4,ELEC:-.6});s.wellbeing-=9;return w||"穩拿中文高分，但黑眼圈極深。";}},{text:"只背核心名句，留精力做選修功課",fn:s=>{const w=addSubj(s,{ELEC:2.2,CHI:-.5});s.wellbeing-=3;return w||"保住選修進度，中文默書失了幾分。";}}]},
+{id:"M8",bg:"bg_hall",npc:"",spk:"期中測驗",title:"數學 Paper 2 MC 時間陷阱",desc:"「數學 MC 做到第 30 題只剩十五分鐘，後面還有十五條長運算。」",choices:[{text:"果斷跳過難題，先拿穩分數再回頭",fn:s=>{const w=addSubj(s,{MATH:3.0});s.wellbeing-=3;return w||"策略性跳題保住高準確率！";}},{text:"不甘心放棄，逐條硬算到底",fn:s=>{const w=addSubj(s,{MATH:1.2});s.wellbeing-=8;return w||"卡在難題耗盡時間，最後只能亂撞。";}}]},
+{id:"M9",bg:"bg_hall",npc:"",spk:"早會禮堂",title:"早會禮堂致辭",desc:"「禮堂悶熱，校長致辭講足半小時，大家站得雙腳發軟。」",choices:[{text:"趁站立時在心裡默背英文生字與句型",fn:s=>{const w=addSubj(s,{ENG:2.6});s.wellbeing-=4;return w||"把零碎時間用來救英文。";}},{text:"索性放空思緒讓腦袋休息半小時",fn:s=>{s.wellbeing+=6;addSubj(s,{ENG:-.4});return"難得的放空令你神清氣爽。";}}]},
+{id:"M10",bg:"bg_classroom_day",npc:"char_misschan",spk:"選修大測",title:"選修科跨課題大測",desc:"「選修科老師突然派出橫跨中四與中五課題的綜合大測。」",choices:[{text:"全力梳理概念圖，補齊跨課題漏洞",fn:s=>{const w=addSubj(s,{ELEC:3.0,ENG:-.5});s.wellbeing-=6;return w||"選修科實力大幅鞏固。";}},{text:"按平時記憶應試，維持正常作息",fn:s=>{s.wellbeing+=3;addSubj(s,{ELEC:.8});return"保住作息節奏，成績中規中矩。";}}]},
+{id:"M11",bg:"bg_mtr",fx:"fx-rain",npc:"",spk:"港鐵月台",title:"放學突遇黑雨",desc:"「放學傾盆大雨，你被困在港鐵月台四十分鐘。」",choices:[{text:"坐在長椅溫習中英文錯題本",fn:s=>{const w=addSubj(s,{CHI:2.0,ENG:2.2});s.wellbeing-=4;return w||"等雨的四十分鐘核心科更穩了。";}},{text:"買杯熱飲看雨發呆放空（$40）",fn:s=>{s.wellbeing+=7;s.money=Math.max(0,s.money-40);return"喝完熱飲煩躁散去不少。";}}]},
+{id:"M12",bg:"bg_studyroom",npc:"char_long",spk:"考前備戰",title:"考前最後一週對答案群組",desc:"「公開試前夕，同學們在群組熱烈估題與互相打聽進度。」",choices:[{text:"戴耳機屏蔽群組，專攻自己最弱一科",fn:s=>{const wk=getWeakest(s);const w=addSubj(s,{[wk]:3.2});s.wellbeing+=2;return w||`專攻弱項【${SUBJ_NAME[wk]}】，不被焦慮左右。`;}},{text:"加入討論跟大家互相打氣吐苦水",fn:s=>{s.wellbeing+=5;addSubj(s,{ALL:-.3});return"知道大家在同一條船上安心不少。";}}]},
+{id:"S1",bg:"bg_hall",npc:"",spk:"英文聆聽",title:"📻 Listening 收音機雜音",desc:"「校內模擬英文聆聽測驗，你部收音機突然沙沙聲收唔清，時間一秒秒過去。」",choices:[{text:"舉手申請轉去特別室考，穩陣應對",fn:s=>{const w=addSubj(s,{ENG:2.0});s.mockStability+=1;s.wellbeing-=5;return w||"冷靜處理突發狀況，臨場抗壓提升！";}},{text:"硬著頭皮靠前後文估答案",fn:s=>{if(s.subjects.ENG>=65){addSubj(s,{ENG:2.5});s.wellbeing-=4;return"靠深厚語感竟然全部估中！";}addSubj(s,{ENG:-.8});s.wellbeing-=7;return"雜音令你漏聽關鍵資訊，有點懊惱。";}}]},
+{id:"S2",bg:"bg_bedroom",npc:"",spk:"深夜手機",title:"📱 IG 限動焦慮潮",desc:"「夜晚十二點碌 IG，見成班同學個個 Post『凌晨兩點溫書中』打卡相，心頭一緊。」",choices:[{text:"即刻開燈多操半份選修卷，唔可以輸",fn:s=>{const w=addSubj(s,{ELEC:2.8});s.wellbeing-=8;return w||"進度趕上了，但睡眠質素大打折扣。";}},{text:"果斷閂 App 準時瞓覺，唔受同輩焦慮影響",fn:s=>{s.wellbeing+=9;addSubj(s,{ALL:-.3});return"一覺瞓到大天光，頭腦無比清醒！";}}]},
+{id:"S3",bg:"bg_corridor",npc:"char_long",spk:"班會籌委",title:"🍽️ 謝師宴籌委會",desc:"「班會拉你入籌委幫手格價搵酒店 Buffet，開會隨時佔用幾個放學黃昏。」",choices:[{text:"接手做財政，鍛鍊實戰兼賺人脈履歷",fn:s=>{s.npc.classmate+=6;s.npc.teacher+=6;s.wellbeing-=6;return"辦得有聲有色，師生對你刮目相看！";}},{text:"禮貌婉拒，留時間專攻最弱一科",fn:s=>{const wk=getWeakest(s);const w=addSubj(s,{[wk]:2.8});s.wellbeing-=2;return w||`把時間投資在【${SUBJ_NAME[wk]}】上！`;}}]},
+{id:"S4",bg:"bg_studyroom",npc:"",spk:"考前旺季",title:"🪑 自修室霸位大戰",desc:"「考前旺季，早上七點半未開門公共自修室門口已經排長龍。」",choices:[{text:"六點半起身搶頭籌，坐足全日無干擾",fn:s=>{const w=addSubj(s,{ALL:2.2});s.wellbeing-=8;return w||"全日高強度溫書，各科明顯推進！";}},{text:"轉戰樓下快餐店歎杯熱奶茶溫書（$45）",fn:s=>{s.money=Math.max(0,s.money-45);const wk=getWeakest(s);const w=addSubj(s,{[wk]:1.8});s.wellbeing+=4;return w||"環境輕鬆，不急不躁補了弱科。";}}]},
+{id:"S5",bg:"bg_bedroom",npc:"",spk:"數學前夕",title:"🧮 計數機入 Program 救急",desc:"「聽日數學大測，發現部 fx-50FH II 粒電就快無電，啲內置 Program 危在旦夕。」",choices:[{text:"即刻落文具舖買新電兼重入公式（$40）",fn:s=>{s.money=Math.max(0,s.money-40);const w=addSubj(s,{MATH:2.6});s.mockStability+=1;return w||"滿血復活，計數速度如虎添翼！";}},{text:"靠人手爆計練基本功，唔依賴計數機",fn:s=>{const w=addSubj(s,{MATH:1.8});s.wellbeing-=6;return w||"手算練穩了基本功，但有點累。";}}]},
+{id:"S6",bg:"bg_corridor",fx:"fx-petals",npc:"char_long",spk:"青春紀念",title:"✍️ Last Day 簽校服",desc:"「最後一日返學，走廊滿是閃光燈同油性筆味，大家圍住你件校服簽名留念。」",choices:[{text:"盡情拍照擁抱，不留遺憾",fn:s=>{s.wellbeing+=14;s.npc.classmate+=8;if(s.love.dating)s.love.stability+=6;return"滿載祝福的校服成了最珍貴的青春記憶！";}},{text:"簽完名就同老師最後請教應試貼士",fn:s=>{const w=addSubj(s,{CHI:1.8,ENG:1.8});s.npc.teacher+=6;return w||"臨考前再補上一記關鍵提點！";}}]},
+{id:"S7",bg:"bg_studyroom",npc:"char_long",spk:"圖書館角落",title:"📚 圖書館絕版雞精書",desc:"「在學校圖書館角落翻出一本幾年前 5** 師兄留低的手寫批註選修天書。」",choices:[{text:"即刻影印核心章節夜晚精讀（$30）",fn:s=>{s.money=Math.max(0,s.money-30);const w=addSubj(s,{ELEC:3.4});s.wellbeing-=5;return w||"滿頁神級批註令選修科突飛猛進！";}},{text:"影相 Share 俾阿朗一齊研究",fn:s=>{const w=addSubj(s,{ELEC:2.0});s.npc.classmate+=8;s.wellbeing+=2;return w||"二人討論撞出不少新靈感！";}}]},
+{id:"S8",bg:"bg_mtr",npc:"",spk:"街頭傳單",title:"🎫 補習社免費試堂陷阱",desc:"「放學街頭收到名師免費試堂券，仲送精裝 Mock 卷，但聽講會瘋狂 Hard-sell。」",choices:[{text:"臉皮厚入去攞齊筆記同試堂就閃",fn:s=>{const wk=getWeakest(s);const w=addSubj(s,{[wk]:3.0});s.wellbeing-=4;return w||`成功白嫖【${SUBJ_NAME[wk]}】神級筆記！`;}},{text:"懶得應酬推銷，自己返去溫錯題本",fn:s=>{const w=addSubj(s,{ALL:1.2});s.wellbeing+=3;return w||"省心省力，按自己節奏穩步前行。";}}]}
+];
+
+function drawRunEvents(){
+  let last=[];try{last=JSON.parse(localStorage.getItem("dse_v9_last_events")||"[]");}catch(_){}
+  const shuf=a=>[...a].sort(()=>Math.random()-.5);
+  const pick=(pool,n)=>{const fresh=shuf(pool.filter(e=>!last.includes(e.id))),old=shuf(pool.filter(e=>last.includes(e.id)));return shuf([...fresh,...old].slice(0,n));};
+  const jr=pick(JUNIOR_POOL,6),sr=pick(SENIOR_POOL,6),all=[...jr,...sr];
+  try{localStorage.setItem("dse_v9_last_events",JSON.stringify(all.map(e=>e.id)));}catch(_){}
+  return all;
+}
 
 function getCoreEvent(t,s){
   if(t===6){
@@ -376,16 +584,17 @@ function getThirdEvent(t){
   if(t===1)return{bg:"bg_hall",npc:"char_long",spk:"歌唱比賽",type:"normal",title:"S2｜班際歌唱比賽排練",desc:"「音樂室裡全班為了比賽練到嗓子沙啞。」",choices:[{text:"協調排練與溫習時段兩邊不放棄",fn:s=>{s.wellbeing+=4;s.npc.classmate+=5;addSubj(s,{ALL:.6});return"既沒掉隊也收穫歸屬感。";}},{text:"減少排練留多些時間回家休息",fn:s=>{s.wellbeing+=7;s.npc.classmate=Math.max(0,s.npc.classmate-4);return"保有較充裕的個人時間。";}}]};
   if(t===2)return{bg:"bg_mtr",npc:"",spk:"放學路上",type:"normal",title:"S3｜補習社門口的暗湧",desc:"「撞見平時說沒溫書的同學拿著厚厚名師筆記走出來。」",choices:[{text:"不跟風比較，按弱項訂每週溫習表",fn:s=>{const wk=getWeakest(s);const w=addSubj(s,{[wk]:2.8});s.wellbeing-=3;return w||`補強了【${SUBJ_NAME[wk]}】。`;}},{text:"打聽並買一套參考書備用（$250）",fn:s=>{s.money=Math.max(0,s.money-250);s.wellbeing+=2;addSubj(s,{ALL:1.2});return"手上有更多資料讓你安心了點。";}}]};
   if(t===3)return{bg:"bg_sports",npc:"char_long",spk:"秋季旅行",type:"normal",title:"S4｜初中最後一次秋季旅行",desc:"「大尾篤海風吹過，大家笑著說中三後就要分班了。」",choices:[{text:"拿相機拍合照留住初中回憶",fn:s=>{s.wellbeing+=7;s.npc.classmate+=5;return"合照成了日後最累時的精神支柱。";}},{text:"安靜思考適合 2X 還是 3X 選科",fn:s=>{s.wellbeing+=3;addSubj(s,{ALL:.8});return"對選科方向清晰了不少。";}}]};
-  if(t===4)return{bg:"bg_ball",fx:"fx-petals",npc:"char_crush",spk:"心儀對象",type:"love",title:"L0｜聯校 Christmas Ball 的心動",desc:"「十二月聯校聖誕舞會，燈光暗下來。她微笑著走向你，散場後你們聊到尾班車快開。」",choices:[{text:"回應這份心動，開始青澀校園戀愛",fn:s=>{s.love.decided=true;s.love.dating=true;s.love.stability=60;s.wellbeing+=6;return"你們牽手走出港鐵站，高中多了一段甜蜜與考驗。";}},{text:"把心動藏在心底，先專心走升學路",fn:s=>{s.love.decided=true;s.love.dating=false;s.love.focusBuff=true;s.wellbeing-=3;return"把全副精神留給未來的目標。";}}]};
+  const f=isF();
+  if(t===4)return{bg:"bg_ball",fx:"fx-petals",npc:"char_crush",spk:f?"鄰校校草":"心儀對象",type:"love",title:"L0｜聯校 Christmas Ball 的心動",desc:f?"「十二月聯校聖誕舞會散場後吹起冷風，鄰校那位溫柔男生把西裝外套披在你肩上，輕聲問能否送你到港鐵站。」":"「十二月聯校聖誕舞會，燈光暗下來。她微笑著走向你，散場後你們聊到尾班車快開。」",choices:[{text:f?"接過他的心意，答應一起走這段青春路":"回應這份心動，開始青澀校園戀愛",fn:s=>{s.love.decided=true;s.love.dating=true;s.love.stability=60;s.wellbeing+=6;return f?"你們並肩走進港鐵站，高中多了一段悸動與溫柔考驗。":"你們牽手走出港鐵站，高中多了一段甜蜜與考驗。";}},{text:"把心動藏在心底，先專心走升學路",fn:s=>{s.love.decided=true;s.love.dating=false;s.love.focusBuff=true;s.wellbeing-=3;return"把全副精神留給未來的目標。";}}]};
   if(state.love.dating){
     const lm={
-      5:{bg:"bg_mtr",fx:"fx-petals",npc:"char_crush",spk:"心儀對象",type:"love",title:"L1a｜放學後的跨區月台",desc:"「放學後搭上同一班車，耳機一人一邊。」",choices:[{text:"聊各自選科與理想大學互相督促",fn:s=>{s.love.stability+=6;addSubj(s,{ALL:1.4});s.wellbeing-=3;return"互相成為前進的動力。";}},{text:"不提功課享受單純的快樂",fn:s=>{s.love.stability+=10;s.wellbeing+=8;addSubj(s,{ALL:-.6});return"成了整週最療癒的時刻。";}}]},
-      6:{bg:"bg_studyroom",fx:"fx-petals",npc:"char_crush",spk:"心儀對象",type:"love",title:"L1b｜自修室的便利貼",desc:"「她悄悄遞來淡黃便利貼，問待會要不要去旺角食魚蛋看戲。」",choices:[{text:"收起書本答應赴約充電（$200）",fn:s=>{s.wellbeing+=10;s.love.stability+=12;addSubj(s,{ALL:-.9});s.money=Math.max(0,s.money-200);return"感情大幅升溫。";}},{text:"約定先完成兩份卷晚飯再見",fn:s=>{addSubj(s,{ALL:1.8});s.love.stability-=4;s.wellbeing-=4;return"守住進度，但對方眼神閃過失落。";}}]},
-      7:{bg:"bg_mtr",npc:"char_crush",spk:"心儀對象",type:"love",title:"L2a｜校服拍拖偶遇訓導老師",desc:"「在商場牽手買飲品，轉角迎面撞見訓導主任。」",choices:[{text:"自然保持距離裝作普通同學",fn:s=>{s.wellbeing+=2;s.love.stability-=10;return"避開校方關注，但對方有點介意。";}},{text:"依然牽著她的手大方點頭打招呼",fn:s=>{s.love.stability+=12;s.wellbeing-=7;return"她覺得很有安全感，不過要承受老師目光。";}}]},
-      8:{bg:"bg_cafe",fx:"fx-petals",npc:"char_crush",spk:"心儀對象",type:"love",title:"L2b｜一週年紀念日撞正大測",desc:"「紀念日剛好撞正最難的期中測驗，她早已訂好餐廳。」",choices:[{text:"照常赴約慶祝回家再補溫（$250）",fn:s=>{s.love.stability+=14;s.wellbeing+=5;addSubj(s,{ALL:-1.2});s.money=Math.max(0,s.money-250);return"紀念日難忘，但測驗發揮稍遜。";}},{text:"商量先應付測驗週末補吃大餐",fn:s=>{addSubj(s,{ALL:1.8});s.love.stability-=14;s.wellbeing-=4;return"穩住期中分數，但氣氛冷了一截。";}}]},
-      9:{bg:"bg_cafe",npc:"char_crush",spk:"見家長",type:"love",title:"L2c｜對方家長的飯桌考問",desc:"「她的父母微笑著問你預計 DSE 考幾分、打算讀什麼大學。」",choices:[{text:"謙虛說還在努力中減輕期望",fn:s=>{s.wellbeing+=4;s.love.stability-=6;return"減輕無形壓力，但長輩覺得目標不夠明確。";}},{text:"自信說出目標大學承諾一起考上去",fn:s=>{s.love.stability+=12;s.wellbeing-=8;addSubj(s,{ALL:1.0});return"贏得信任，但背上期望倍增。";}}]},
-      10:state.love.stability>=70?{bg:"bg_mtr",fx:"fx-petals",npc:"char_crush",spk:"心儀對象",type:"love",title:"L3｜我們的八大之約",desc:"「她在樓下陪你吹風，輕輕說『唔怕，我哋一齊入大學』。」",choices:[{text:"約定每天打卡進度化為衝刺動力",fn:s=>{s.flags.loveShield=true;addSubj(s,{ALL:1.8});s.wellbeing+=6;return"成了衝刺 DSE 的最強護盾！";}},{text:"安靜陪在她身邊暫時忘記分數",fn:s=>{s.wellbeing+=13;return"身心得到極大撫慰。";}}]}:{bg:"bg_mtr",fx:"fx-rain",npc:"char_crush",spk:"冷戰告別",type:"love",title:"L3｜考前的冷戰與告別",desc:"「手機停留在『不如大家都冷靜下，專心考好 DSE 先』。」",choices:[{text:"尊重決定把重心收回書本上",fn:s=>{s.love.dating=false;s.love.brokenUp=true;s.wellbeing-=13;addSubj(s,{ALL:1.6});return"強迫自己把注意力鎖回考卷。";}},{text:"約出來平靜長談好好道別",fn:s=>{s.love.dating=false;s.love.brokenUp=true;s.wellbeing-=7;addSubj(s,{ALL:-.8});return"體面道別沒留下怨恨。";}}]},
-      11:{bg:"bg_bedroom",fx:"fx-petals",npc:"char_crush",spk:"心儀對象",type:"love",title:"L3b｜開考前最後一通電話",desc:"「明天進考場，睡前她打來輕聲為你打氣。」",choices:[{text:"簡短互相祝福後準時掛線留體力",fn:s=>{s.wellbeing+=7;return"帶著溫暖與清醒安穩入睡。";}},{text:"多聊半小時回味點滴撫平緊張",fn:s=>{s.wellbeing+=4;return"焦慮散去，只是晚睡了一點。";}}]}
+      5:{bg:"bg_mtr",fx:"fx-petals",npc:"char_crush",spk:f?"男朋友":"心儀對象",type:"love",title:"L1a｜放學後的跨區月台",desc:f?"「他特意跨區等你放學，在港鐵月台把耳機分你一邊，順手替你拎起沉重的書包。」":"「放學後搭上同一班車，耳機一人一邊。」",choices:[{text:"聊各自選科與理想大學互相督促",fn:s=>{s.love.stability+=6;addSubj(s,{ALL:1.4});s.wellbeing-=3;return"互相成為前進的動力。";}},{text:f?"靠在他肩上放空，享受不提功課的片刻":"不提功課享受單純的快樂",fn:s=>{s.love.stability+=10;s.wellbeing+=8;addSubj(s,{ALL:-.6});return"成了整週最療癒的時刻。";}}]},
+      6:{bg:"bg_studyroom",fx:"fx-petals",npc:"char_crush",spk:f?"男朋友":"心儀對象",type:"love",title:"L1b｜自修室的便利貼",desc:f?"「你在自修室溫到頭昏腦脹，他悄悄放下一杯暖飲與便利貼，問待會要不要去海濱散步食甜品。」":"「她悄悄遞來淡黃便利貼，問待會要不要去旺角食魚蛋看戲。」",choices:[{text:f?"合上筆記答應赴約食甜品充電（$200）":"收起書本答應赴約充電（$200）",fn:s=>{s.wellbeing+=10;s.love.stability+=12;addSubj(s,{ALL:-.9});s.money=Math.max(0,s.money-200);return"感情大幅升溫。";}},{text:"約定先完成兩份卷晚飯再見",fn:s=>{addSubj(s,{ALL:1.8});s.love.stability-=4;s.wellbeing-=4;return"守住進度，但對方眼神閃過失落。";}}]},
+      7:{bg:"bg_mtr",npc:"char_crush",spk:f?"男朋友":"心儀對象",type:"love",title:"L2a｜校服拍拖偶遇訓導老師",desc:"「在商場牽手買飲品，轉角迎面撞見訓導主任。」",choices:[{text:"自然保持距離裝作普通同學",fn:s=>{s.wellbeing+=2;s.love.stability-=10;return"避開校方關注，但對方有點介意。";}},{text:f?"緊握他的手大方點頭打招呼":"依然牽著她的手大方點頭打招呼",fn:s=>{s.love.stability+=12;s.wellbeing-=7;return f?"他把你護在身側，感情更堅定，不過要承受老師目光。":"她覺得很有安全感，不過要承受老師目光。";}}]},
+      8:{bg:"bg_cafe",fx:"fx-petals",npc:"char_crush",spk:f?"男朋友":"心儀對象",type:"love",title:"L2b｜一週年紀念日撞正大測",desc:f?"「一週年紀念日撞正最難的期中測驗，他早已訂好你看中很久的打卡 Cafe。」":"「紀念日剛好撞正最難的期中測驗，她早已訂好餐廳。」",choices:[{text:"照常赴約慶祝回家再補溫（$250）",fn:s=>{s.love.stability+=14;s.wellbeing+=5;addSubj(s,{ALL:-1.2});s.money=Math.max(0,s.money-250);return"紀念日難忘，但測驗發揮稍遜。";}},{text:"商量先應付測驗週末補吃大餐",fn:s=>{addSubj(s,{ALL:1.8});s.love.stability-=14;s.wellbeing-=4;return"穩住期中分數，但氣氛冷了一截。";}}]},
+      9:{bg:"bg_cafe",npc:"char_crush",spk:"見家長",type:"love",title:"L2c｜對方家長的飯桌考問",desc:f?"「他的父母微笑著問你預計 DSE 考幾分、打算報讀哪間大學。」":"「她的父母微笑著問你預計 DSE 考幾分、打算讀什麼大學。」",choices:[{text:"謙虛說還在努力中減輕期望",fn:s=>{s.wellbeing+=4;s.love.stability-=6;return"減輕無形壓力，但長輩覺得目標不夠明確。";}},{text:"自信說出目標大學承諾一起考上去",fn:s=>{s.love.stability+=12;s.wellbeing-=8;addSubj(s,{ALL:1.0});return"贏得信任，但背上期望倍增。";}}]},
+      10:state.love.stability>=70?{bg:"bg_mtr",fx:"fx-petals",npc:"char_crush",spk:f?"男朋友":"心儀對象",type:"love",title:"L3｜我們的八大之約",desc:f?"「他在樓下陪你吹晚風，輕輕揉了揉你的頭說：『唔怕，我哋一齊入大學』。」":"「她在樓下陪你吹風，輕輕說『唔怕，我哋一齊入大學』。」",choices:[{text:"約定每天打卡進度化為衝刺動力",fn:s=>{s.flags.loveShield=true;addSubj(s,{ALL:1.8});s.wellbeing+=6;return"成了衝刺 DSE 的最強護盾！";}},{text:f?"安靜靠在他身邊暫時忘記分數":"安靜陪在她身邊暫時忘記分數",fn:s=>{s.wellbeing+=13;return"身心得到極大撫慰。";}}]}:{bg:"bg_mtr",fx:"fx-rain",npc:"char_crush",spk:"冷戰告別",type:"love",title:"L3｜考前的冷戰與告別",desc:"「手機停留在『不如大家都冷靜下，專心考好 DSE 先』。」",choices:[{text:"尊重決定把重心收回書本上",fn:s=>{s.love.dating=false;s.love.brokenUp=true;s.wellbeing-=13;addSubj(s,{ALL:1.6});return"強迫自己把注意力鎖回考卷。";}},{text:"約出來平靜長談好好道別",fn:s=>{s.love.dating=false;s.love.brokenUp=true;s.wellbeing-=7;addSubj(s,{ALL:-.8});return"體面道別沒留下怨恨。";}}]},
+      11:{bg:"bg_bedroom",fx:"fx-petals",npc:"char_crush",spk:f?"男朋友":"心儀對象",type:"love",title:"L3b｜開考前最後一通電話",desc:f?"「明天進考場，睡前他打來用低沉溫柔的聲音為你打氣。」":"「明天進考場，睡前她打來輕聲為你打氣。」",choices:[{text:"簡短互相祝福後準時掛線留體力",fn:s=>{s.wellbeing+=7;return"帶著溫暖與清醒安穩入睡。";}},{text:"多聊半小時回味點滴撫平緊張",fn:s=>{s.wellbeing+=4;return"焦慮散去，只是晚睡了一點。";}}]}
     };
     if(lm[t])return lm[t];
   }
@@ -399,13 +608,293 @@ function getThirdEvent(t){
     11:{bg:"bg_bedroom",npc:"",spk:"考前一夜",type:"normal",title:"S12｜開考前最後一晚",desc:"「書檯整齊擺著准考證與計算機。六年青春，明天見真章。」",choices:[{text:"檢查文具十點半準時關燈睡覺",fn:s=>{s.wellbeing+=9;return"以最平靜清醒狀態走進考場。";}},{text:"把錯題本最後翻閱一遍才睡",fn:s=>{const w=addSubj(s,{ALL:1.2});s.wellbeing-=7;return w||"心裡踏實了些，只是稍晚入睡。";}}]}
   }[t];
 }
+const isF=()=>state&&state.gender==="female",bestieName=()=>isF()?"Chloe":"阿朗";
 
-function startGame(){
-  const name=(document.getElementById("nameInput").value||"Alex").trim(),bg=document.getElementById("bgSelect").value;
+/* ==================== v10.0 新增系統：16 項人生目標卡、校卡開局、暑假企劃、NPC 封頂 100 羈絆 ==================== */
+const CHALLENGE_GOALS=[
+  {id:"g1",tier:"入門流派",title:"穩入八大",desc:"透過 JUPAS 成功獲任何一間資助大學取錄。",check:(s,o)=>!!o},
+  {id:"g2",tier:"入門流派",title:"零崩潰畢業",desc:"六年 12 個學期從未觸發身心歸零的情緒崩潰。",check:s=>s.burnoutCount===0},
+  {id:"g3",tier:"入門流派",title:"小資理財家",desc:"放榜結算時身上現金保留至少 $2,500。",check:s=>s.money>=2500},
+  {id:"g4",tier:"入門流派",title:"文理穩健",desc:"放榜取得 Best 5 達 22 分或以上。",check:s=>s.dseResult&&s.dseResult.std5>=22},
+  {id:"g5",tier:"特色路線",title:"學業愛情雙豐收",desc:"維持穩定戀愛（≥ 65）至放榜，並成功考入三大。",check:(s,o)=>s.love.dating&&s.love.stability>=65&&o&&o.tier===1},
+  {id:"g6",tier:"特色路線",title:"星途保送奇蹟",desc:"（女主角專屬）透過演藝練習生暗線獲中大 SNDAS 直接錄取。",gender:"female",check:s=>!!s.flags.cuhkSndas},
+  {id:"g7",tier:"特色路線",title:"金融奇才保送",desc:"（男主角專屬）透過 NVDA 操盤暗線獲三大商科特別保送。",gender:"male",check:s=>!!s.flags.nvdaOffer},
+  {id:"g8",tier:"特色路線",title:"零補習清流",desc:"六年內完全不參加任何付費補習或精讀班，仍考入八大。",check:(s,o)=>s.tutorCount===0&&!!o},
+  {id:"g9",tier:"特色路線",title:"黃金人脈王",desc:"畢業前將至少兩位 NPC 的好感度提升至 70 或以上。",check:s=>[s.npc.classmate,s.npc.teacher,s.npc.counselor].filter(v=>v>=70).length>=2},
+  {id:"g10",tier:"地獄高壓",title:"寒門入三大",desc:"（地獄基層專屬）克服資源匱乏，成功考入港大、中大或科大。",bg:"grassroots",check:(s,o)=>s.bg==="grassroots"&&o&&o.tier===1},
+  {id:"g11",tier:"地獄高壓",title:"基層零補習入八大",desc:"（地獄基層專屬）全程零補習且成功獲八大取錄。",bg:"grassroots",check:(s,o)=>s.bg==="grassroots"&&s.tutorCount===0&&!!o},
+  {id:"g12",tier:"地獄高壓",title:"鐵血三選精英",desc:"全程維持 3X 絕不退修，並成功考入三大。",check:(s,o)=>s.startedWith3X&&!s.droppedElective&&o&&o.tier===1},
+  {id:"g13",tier:"傳說終極",title:"虎口奪三大",desc:"（高壓虎媽專屬）在高壓家庭下成功考入三大。",bg:"tiger",check:(s,o)=>s.bg==="tiger"&&o&&o.tier===1},
+  {id:"g14",tier:"傳說終極",title:"超級狀元傳說",desc:"（非地獄模式）以 3X 全科滿分姿態成為應屆超級狀元。",noBg:"grassroots",check:s=>s.dseResult&&s.dseResult.isSuper},
+  {id:"g15",tier:"傳說終極",title:"拍拖奪狀元",desc:"（非地獄模式）維持戀愛關係至放榜，並成為狀元或超級狀元。",noBg:"grassroots",check:s=>s.love.dating&&s.dseResult&&(s.dseResult.isTop||s.dseResult.isSuper)},
+  {id:"g16",tier:"傳說終極",title:"打破劇本之人",desc:"於 DSE 放榜後觸發任一項 100 好感隱藏終極反轉。",check:s=>!!(s.flags.triggeredHarvard||s.flags.triggeredAuthor)}
+];
+
+let obCfg={gender:"male",bg:"normal",mode:"normal"};
+const BG_HINTS={
+  normal:"普通模式：開局 $1,200，每學期零用錢 $600，資源與壓力均衡。",
+  tiger:"困難模式：開局 $1,800，但若成績落後將承受額外身心壓力。",
+  grassroots:"地獄模式：開局 $400，單科上限鎖定 5*（無法成為狀元），專為逆襲挑戰而設。"
+};
+function syncOnboardUI(){
+  ["Gender","Bg","Mode"].forEach(k=>{
+    const key=k.toLowerCase();
+    document.querySelectorAll(`#ob${k}Seg .id-btn`).forEach(b=>b.classList.toggle("active",b.dataset.val===obCfg[key]));
+  });
+  document.getElementById("obBgHint").textContent=BG_HINTS[obCfg.bg];
+  if(!state)state={gender:obCfg.gender,wellbeing:76};
+  else state.gender=obCfg.gender;
+  VN.setScene("bg_classroom_day");
+  VN.setMC(false);
+  VN.setNPC("");
+}
+function openOnboard(){
+  try{
+    const pref=JSON.parse(localStorage.getItem("dse_v10_pref")||"{}");
+    if(pref.name)document.getElementById("obName").value=pref.name;
+    if(pref.gender)obCfg.gender=pref.gender;
+  }catch(_){}
+  document.getElementById("onboardWrap").classList.add("open");
+  syncOnboardUI();
+}
+function openGoalPicker(){
+  const pool=CHALLENGE_GOALS.filter(g=>(!g.gender||g.gender===obCfg.gender)&&(!g.bg||g.bg===obCfg.bg)&&(!g.noBg||g.noBg!==obCfg.bg));
+  const picks=[...pool].sort(()=>Math.random()-.5).slice(0,3);
+  const grid=document.getElementById("goalGrid");
+  grid.innerHTML=picks.map((g,i)=>`<div class="goal-card" data-idx="${i}"><span class="goal-tier">${g.tier}</span><div class="goal-title">🎯 ${g.title}</div><div class="goal-desc">${g.desc}</div></div>`).join("");
+  grid.querySelectorAll(".goal-card").forEach(el=>el.onclick=()=>{
+    AudioEngine.playSfx("click");
+    const chosen=picks[+el.dataset.idx];
+    document.getElementById("goalWrap").classList.remove("open");
+    startGame(chosen);
+  });
+  document.getElementById("goalWrap").classList.add("open");
+}
+
+function addNpcRel(who,delta){
+  const prev=state.npc[who]||0;
+  if(prev>=100&&delta>0){
+    state.wellbeing=clamp(state.wellbeing+3,0,100);
+    appendLog(`✨ [${who==="classmate"?bestieName():who==="teacher"?"Miss Chan":"輔導老師"}] 好感度已達 100（MAX），額外互動轉化為身心 +3。`);
+    return;
+  }
+  state.npc[who]=clamp(prev+delta,0,100);
+}
+function getT3Line(who){
+  const v=state.npc[who]||0;
+  if(who==="classmate"){
+    if(isF()){
+      if(v<40)return"這道題目的解題步驟其實相當直接，我整理給你看。";
+      if(v<80)return"你今天神色略顯疲倦，先喝一杯抹茶休息片刻再繼續吧。";
+      return"有你並肩作戰，無論公開試多艱難我們都能攜手跨越！";
+    }else{
+      if(v<40)return"這道數學題換個角度切入會快很多，一同研究一下吧。";
+      if(v<80)return"明天操練完試卷後，不如去吃碗車仔麵放鬆一下？";
+      return"這幾年多虧有你互相扶持，放榜日我們一定要一同見證成果。";
+    }
+  }
+  if(who==="teacher"){
+    if(v<40)return"這段論證的結構再收緊一些，便能穩奪高分。";
+    if(v<80)return"你近期的行文語氣沉穩了許多，但切忌為了追分而熬壞身體。";
+    return"看著你由中一一路成長至此，老師衷心為你感到驕傲。";
+  }
+  if(v<40)return"先喝一杯熱茶，深呼吸，所有難題都可以一步步拆解。";
+  if(v<80)return"你的神情比從前從容多了，懂得適時停下也是強大的表現。";
+  return"無論放榜結果如何，這間輔導室的大門永遠為你敞開。";
+}
+
+function checkPendingBond(){
+  const sameTeacher=isF()?"teacher":"counselor";
+  for(const who of ["classmate","teacher","counselor"]){
+    const r=state.npc[who],st=state.bondStage[who]||0;
+    if(r>=30&&st<30)return{who,stage:30};
+    if(r>=60&&st<60)return{who,stage:60};
+    if(r>=85&&st<85)return{who,stage:85};
+    if(who===sameTeacher&&r>=100&&st<100)return{who,stage:100};
+  }
+  return null;
+}
+
+function showSpecialChoice(title,spk,desc,bg,npc,choices,fx="",spkStyle=""){
+  state.phase="special";
+  VN.setScene(bg||"bg_classroom_day",fx);
+  VN.setNPC(npc||"",!!npc);
+  VN.say(spk,desc,spkStyle);
+  const sec=document.getElementById("specialSection");
+  sec.innerHTML=`<div class="step-row"><span class="step-title">${title}</span></div>`;
+  choices.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="float-btn"+(c.cls?` ${c.cls}`:"");
+    b.textContent=`▸ ${c.text}`;
+    b.disabled=!!c.disabled;
+    b.onclick=()=>{AudioEngine.playSfx("click");c.fn();};
+    sec.appendChild(b);
+  });
+  renderUI();
+}
+
+function runBondEvent(who,stage,onDone){
+  state.bondStage[who]=stage;
+  const f=isF(),fn=bestieName();
+  const isOpp=(!f&&who==="teacher")||(f&&who==="counselor");
+  const npcImg=who==="classmate"?"char_long":who==="teacher"?"char_misschan":"char_counselor";
+  const npcLbl=who==="classmate"?fn:who==="teacher"?"Miss Chan":"輔導老師";
+
+  if(who==="classmate"){
+    if(stage===30){
+      const d=f?"平時自信開朗的 Chloe 今日突然收起笑容，低聲透露父母打算送她返回外國升學，但她其實十分捨不得香港與你。":"平時總是樂天開朗的阿朗，今日望著凍檸茶坦言家中茶餐廳生意欠佳，父親希望他中學畢業後直接回店幫忙，無須升讀大學。";
+      showSpecialChoice(`💬 羈絆劇情（30）｜${fn}的真心話`,fn,d,"bg_cafe",npcImg,[
+        {text:"共同分析升學與兼顧家庭的兩全方案（MATH +1.8，身心 +4）",fn:()=>{addSubj(state,{MATH:1.8});state.wellbeing+=4;appendLog(`[羈絆 30] 與 ${fn} 深入分析升學出路。`);onDone();}},
+        {text:"請對方吃一份菠蘿油，鼓勵其切勿輕言放棄（-$40，身心 +10）",fn:()=>{state.money=Math.max(0,state.money-40);state.wellbeing+=10;appendLog(`[羈絆 30] 安慰 ${fn} 並為彼此打氣。`);onDone();}}
+      ]);
+      return;
+    }
+    if(stage===60){
+      showSpecialChoice(`💬 羈絆劇情（60）｜黃昏課室的低潮`,fn,`一次期中測驗失利後，${fn}獨自留在黃昏課室發呆，首次流露脆弱：「是否有些人無論怎樣努力，都註定無法考進理想大學？」`,"bg_classroom_eve",npcImg,[
+        {text:"拿出自己的錯題本，約定每日互相抽考（選修/MATH +2.2，身心 -2）",fn:()=>{addSubj(state,{ELEC:2.2,MATH:1.2});state.wellbeing-=2;appendLog(`[羈絆 60] 與 ${fn} 立下互相督促的約定。`);onDone();}},
+        {text:"靜靜坐在一旁陪伴觀賞日落（身心 +12）",fn:()=>{state.wellbeing+=12;appendLog(`[羈絆 60] 陪伴 ${fn} 走出低潮。`);onDone();}}
+      ]);
+      return;
+    }
+    if(stage===85){
+      showSpecialChoice(`😳 羈絆轉折（85）｜熄燈後的反鎖課室`,fn,`放學時分傾盆大雨，整層教學樓空無一人。${fn}突然走向課室大門，將門「咔嚓」一聲反鎖並關掉所有日光燈，只餘窗外微光。對方步步逼近你的座位，雙手撐在椅背兩側，眼神異常專注地壓低聲線：「其實我忍耐了很久……每次看見你與其他人走得如此親近，我心裡便極為不快。今晚只剩下我們兩人，你可否直視我的雙眼，不要再迴避我？」（氣氛極度可疑……）`,"bg_classroom_eve",npcImg,[
+        {text:"冷汗直流，極力鎮定反問對方是否發燒（MATH +1.8，身心 -6）",fn:()=>{state.flags.bondFriendBoost=true;addSubj(state,{MATH:1.8});state.wellbeing-=6;appendLog(`[羈絆 85] 與 ${fn} 經歷了氣氛極度可疑的反鎖課室事件……`);onDone();}},
+        {text:"一把推開對方並奪門而出，要求改日光天化日再談（全科 +1.0，身心 -4）",fn:()=>{state.flags.bondFriendBoost=true;addSubj(state,{ALL:1.0});state.wellbeing-=4;appendLog(`[羈絆 85] 與 ${fn} 經歷了氣氛極度可疑的反鎖課室事件……`);onDone();}}
+      ],"fx-rain","warn");
+      return;
+    }
+  }
+
+  if(isOpp){
+    if(stage===30){
+      const d=who==="teacher"?"放學後你折返課室取回外套，偶然看見 Miss Chan 獨自對著堆積如山的作文嘆氣。她苦笑透露，當年自己應考公開試時亦曾英文失手，全靠重讀一年方圓夢執教。":"輔導老師為你沏上一杯洋甘菊茶。閒談間你發現他原是高薪商業機構人力資源主管，因目睹無數年輕人失去靈魂，毅然轉行回到中學守護學生。";
+      showSpecialChoice(`💬 羈絆劇情（30）｜${npcLbl}的往事`,npcLbl,d,"bg_corridor",npcImg,[
+        {text:"主動分擔工作並請教應試心得（ENG +1.8，身心 -2）",fn:()=>{addSubj(state,{ENG:1.8});state.wellbeing-=2;appendLog(`[羈絆 30] 了解 ${npcLbl} 的過往並請教心得。`);onDone();}},
+        {text:"買一罐熱飲放於桌上以示感謝（-$20，身心 +9）",fn:()=>{state.money=Math.max(0,state.money-20);state.wellbeing+=9;appendLog(`[羈絆 30] 向 ${npcLbl} 致謝，關係更進一步。`);onDone();}}
+      ]);
+      return;
+    }
+    if(stage===60){
+      const d=who==="teacher"?"家長日遭幾位家長質疑教學方式後，Miss Chan 在街角咖啡店罕見地露出一絲疲態，詢問你是否覺得她要求過於嚴苛。":"模擬試前夕全級氣壓低迷，輔導老師帶你到操場邊吹風，親自傳授一套「4-7-8 考場止震呼吸法」，協助你克服緊張。";
+      showSpecialChoice(`💬 羈絆劇情（60）｜低谷中的交心`,npcLbl,d,"bg_cafe",npcImg,[
+        {text:"認真肯定對方一直以來的教導與陪伴（ENG +2.0，身心 +7）",fn:()=>{addSubj(state,{ENG:2.0});state.wellbeing+=7;appendLog(`[羈絆 60] 與 ${npcLbl} 深談並肯定其付出。`);onDone();}},
+        {text:"分享班房趣事，令氣氛重新輕鬆起來（身心 +12）",fn:()=>{state.wellbeing+=12;appendLog(`[羈絆 60] 陪伴 ${npcLbl} 舒緩壓力。`);onDone();}}
+      ],"fx-rain");
+      return;
+    }
+    if(stage===85){
+      showSpecialChoice(`🤫 羈絆轉折（85）｜簿底私人號碼與暗巷私家車`,npcLbl,`連續數星期放學，${npcLbl}均在你的功課簿底悄悄夾入一張沒有署名、寫著私人手機號碼的紙條：「今晚八時，切勿告知任何人，在地鐵站 C 出口轉角處等我。」雨夜中你如約而至，對方竟然駕駛私家車停在幽暗小巷接你上車，並親手替你拭去額頭雨水，神情深邃地壓低聲線道：「這件事絕對不能讓校方與你的家人知曉。由今日起，這是只屬於我們兩人的秘密……」（氣氛極度曖昧可疑……）`,"bg_mtr",npcImg,[
+        {text:"心跳加速但硬著頭皮赴約，查明對方真正意圖（ENG +2.2，身心 -7）",fn:()=>{if(who==="teacher")state.flags.bondRecBoost=true;else state.flags.bondCollapseShield=true;addSubj(state,{ENG:2.2});state.wellbeing-=7;appendLog(`[羈絆 85] 與 ${npcLbl} 經歷了極度可疑的雨夜私家車密會……`);onDone();}},
+        {text:"保持半步距離提醒對方此舉極易引人誤會（全科 +1.2，身心 -4）",fn:()=>{if(who==="teacher")state.flags.bondRecBoost=true;else state.flags.bondCollapseShield=true;addSubj(state,{ALL:1.2});state.wellbeing-=4;appendLog(`[羈絆 85] 與 ${npcLbl} 經歷了極度可疑的雨夜私家車密會……`);onDone();}}
+      ],"fx-rain","warn");
+      return;
+    }
+  }
+
+  if(stage===30){
+    showSpecialChoice(`💬 羈絆劇情（30）｜${npcLbl}的賞識`,npcLbl,`${npcLbl}留意到你處事冷靜沉著，主動分享了當年克服公開試焦慮的親身經歷。`,"bg_corridor",npcImg,[
+      {text:"虛心受教並記下時間管理心法（全科 +1.0，身心 +6）",fn:()=>{addSubj(state,{ALL:1.0});state.wellbeing+=6;onDone();}}
+    ]);
+  }else if(stage===60){
+    showSpecialChoice(`💬 羈絆劇情（60）｜亦師亦友的默契`,npcLbl,`一次突發班務風波中，你與${npcLbl}配合無間，迅速平息全班騷動，建立起深厚信任。`,"bg_classroom_day",npcImg,[
+      {text:"趁機討教考場實戰應變策略（最弱科 +2.2，身心 +6）",fn:()=>{const wk=getWeakest(state);addSubj(state,{[wk]:2.2});state.wellbeing+=6;onDone();}}
+    ]);
+  }else if(stage===85){
+    const t=f?"兩代校花的毒舌真心話":"校園地下拆彈組";
+    const d=f?"家長日面對多位難纏家長後，Miss Chan 罕見地約你到咖啡店大吐苦水，兩人瞬間打破師生隔膜，成為互相欣賞的「雙強組合」。":"校內出現惡意改圖欺凌風波，輔導老師賞識你的義氣與冷靜，秘密委託你協助搜證，兩人聯手暗中平息了全級恐慌。";
+    showSpecialChoice(`🤝 羈絆劇情（85）｜${t}`,npcLbl,d,f?"bg_cafe":"bg_corridor",npcImg,[
+      {text:"全力配合，建立王牌默契（全科 +1.4，身心 +8）",fn:()=>{addSubj(state,{ALL:1.4});state.wellbeing+=8;onDone();}}
+    ]);
+  }else if(stage===100){
+    if(f){
+      state.flags.bondRecBoost=true;
+      showSpecialChoice(`👑 終極羈絆（100）｜兩代校花的傳承`,npcLbl,`Miss Chan 將自己珍藏多年的「評卷員 5** 應試秘笈」傾囊相授，並為你撰寫極具分量的校長推薦信（JUPAS 推薦加分升級至 +1.4）！`,"bg_hall",npcImg,[
+        {text:"鄭重收下恩師秘笈（CHI +2.2，ENG +2.2，身心 +12）",cls:"gold-btn",fn:()=>{addSubj(state,{CHI:2.2,ENG:2.2});state.wellbeing+=12;appendLog("👑 [終極羈絆] 解鎖 Miss Chan《兩代校花的傳承》！");onDone();}}
+      ],"fx-petals");
+    }else{
+      state.flags.bondCollapseShield=true;state.mockStability+=1;
+      showSpecialChoice(`👑 終極羈絆（100）｜榮譽地下調解員`,npcLbl,`輔導老師封你為「輔導室榮譽顧問」，並傳授壓箱底考場抗壓心法（永久獲得一次免疫情緒崩潰護盾，考場發揮更穩健）！`,"bg_sports",npcImg,[
+        {text:"感謝老師一路守護（身心 +20，獲得心靈防線護盾）",cls:"gold-btn",fn:()=>{state.wellbeing+=20;appendLog("👑 [終極羈絆] 解鎖輔導老師《榮譽地下調解員》！");onDone();}}
+      ],"fx-petals");
+    }
+  }
+}
+
+function runSummerProject(){
+  const yr=Math.floor(state.termIndex/2)+1,isSr=yr>=4;
+  const yrZh=["一","二","三","四","五"][yr-1];
+  const fn=bestieName();
+  const choices=[
+    {text:"✈️ 海外暑期遊學團（-$1,100｜ENG +4.2，身心 +14）",disabled:state.money<1100,fn:()=>{state.money-=1100;addSubj(state,{ENG:4.2});state.apt.lang+=2;state.wellbeing+=14;appendLog(`☀️ [中${yrZh}暑假] 參加海外暑期遊學團，英文能力與視野大增。`);completeAdvanceToNextTerm();}},
+    {text:"🍔 暑期工賺取外快（+$1,350｜身心 -6，商業觸覺 +2）",fn:()=>{state.money+=1350;state.apt.biz+=2;state.wellbeing-=6;appendLog(`☀️ [中${yrZh}暑假] 投入暑期工賺取 $1,350，財政大幅改善。`);completeAdvanceToNextTerm();}},
+    {text:isSr?"🔥 DSE 暑期精讀地獄班（-$450｜最弱兩科各 +3.2，身心 -10）":"🔥 暑期補底精讀班（-$450｜最弱兩科各 +3.2，身心 -10）",disabled:state.money<450,fn:()=>{state.money-=450;state.tutorCount++;const w1=getWeakest(state);addSubj(state,{[w1]:3.2});const w2=getWeakest(state);addSubj(state,{[w2]:3.2});state.wellbeing-=10;appendLog(`☀️ [中${yrZh}暑假] 完成暑期精讀班，重點強化【${SUBJ_NAME[w1]}】與【${SUBJ_NAME[w2]}】。`);completeAdvanceToNextTerm();}},
+    {text:"🏖️ 長洲宿營與夏日聚會（-$180｜身心 +22，自選同行角色好感 +15）",disabled:state.money<180,fn:()=>{
+      const comps=[
+        {text:`🤝 邀請 ${fn} 同行（好感 +15，身心 +22）`,fn:()=>{state.money-=180;addNpcRel("classmate",15);state.wellbeing+=22;appendLog(`☀️ [中${yrZh}暑假] 與 ${fn} 前往長洲宿營，情誼大幅升溫。`);completeAdvanceToNextTerm();}},
+        {text:"👩‍🏫 參加 Miss Chan 課外讀書營（好感 +15，身心 +20，CHI +1.2）",fn:()=>{state.money-=180;addNpcRel("teacher",15);addSubj(state,{CHI:1.2});state.wellbeing+=20;appendLog(`☀️ [中${yrZh}暑假] 參加 Miss Chan 夏日讀書營，獲益良多。`);completeAdvanceToNextTerm();}},
+        {text:"🧑‍⚕️ 參加輔導老師夏日義工營（好感 +15，身心 +25）",fn:()=>{state.money-=180;addNpcRel("counselor",15);state.wellbeing+=25;appendLog(`☀️ [中${yrZh}暑假] 隨輔導老師參與夏日義工營，內心平靜。`);completeAdvanceToNextTerm();}}
+      ];
+      if(state.love.dating)comps.unshift({text:"💕 與伴侶展開情侶長洲宿營（戀愛穩定 +16，身心 +24）",cls:"love-btn",fn:()=>{state.money-=180;state.love.stability=clamp(state.love.stability+16,0,100);state.wellbeing+=24;appendLog(`☀️ [中${yrZh}暑假] 與伴侶共度長洲宿營，感情牢不可破。`);completeAdvanceToNextTerm();}});
+      showSpecialChoice(`🏖️ 中${yrZh}暑假｜選擇同行對象`,"暑假宿營","請決定今年暑假與哪一位重要人物共度這段難忘時光：","bg_sports","",comps,"fx-petals");
+    }}
+  ];
+  showSpecialChoice(`☀️ 中${yrZh}暑假特別企劃（4 選 1）`,"暑假大計",isSr?"高中暑假是拉開距離的黃金轉折點。本系統已取消免費自動回血，請謹慎決定你的暑期安排！":"漫長暑假終於來臨！本系統已取消免費自動回血，請規劃最符合你目標的暑期大計。","bg_cafe","",choices);
+}
+
+function runPostDSEAuthorFinale(who,onContinue){
+  state.flags.triggeredAuthor=true;
+  Codex.unlock(null,["sec_author"]);
+  const npcImg=who==="teacher"?"char_misschan":"char_counselor";
+  const npcLbl=who==="teacher"?"Miss Chan":"輔導老師";
+  const scold=state.love.dating
+    ?`「住手！你竟然還敢把我的好感度刷到 100？！你明明中三聯校舞會就已經有了伴侶，卻依然在雨夜私會、把我的好感度一路推至封頂！你對得起你的另一半嗎？如此貪心，莫非真想親眼見證世紀修羅場？！」`
+    :`「住手！你究竟在幹什麼？！由中一到中六，你把大量精力都花在刷滿我的 100 好感度上，你到底把這裡當作香港文憑試模擬器，還是某種奇怪的攻略遊戲？！」`;
+  const reveal=` 對方緩緩收起所有溫柔神色，徑直凝視著螢幕外的你：「罷了，我不再偽裝了——其實我根本不是什麼中學老師，我是這款遊戲的作者本人。你這六年的青春、你的文憑試成績（Best 5：${state.dseResult.std5} 分）、甚至你面前的選項，全都是我親手編寫的 HTML 程式碼。你只是受困於我所設計的人生劇本中的一行數據而已。」`;
+  showSpecialChoice("🧱 隱藏反轉（好感 100）｜打破第四面牆：作者的怒吼",`${npcLbl}（遊戲作者）`,scold+reveal,"bg_corridor",npcImg,[
+    {text:"🙏 「作者大人我知錯了，請讓我回歸正常的 JUPAS 放榜！」",cls:"primary",fn:()=>{appendLog("🧱 [打破第四面牆] 向作者認錯，繼續正常放榜流程。");onContinue();}},
+    {text:"😈 「既然一切皆為代碼，作者你直接將我改為超級狀元吧！」",cls:"danger-btn",fn:()=>{triggerHiddenSpecialEnding("author_meta");}}
+  ],"fx-burnout","warn");
+}
+
+function runPostDSEFriendFinale(onContinue){
+  state.flags.triggeredHarvard=true;
+  Codex.unlock(null,["sec_harvard"]);
+  const fn=bestieName();
+  const story=`放榜當日（Best 5：${state.dseResult.std5} 分），一輛黑色勞斯萊斯悄然停在校門口。走下來的竟是平時與你一同搶魚蛋的${fn}！對方先狠狠斥責你一頓：「喂！中五那晚熄燈反鎖課室的氣氛已經如此怪異，你竟然還敢執迷不悟地把我的好感度刷滿至 100？！你究竟在想什麼，莫非溫書溫得走火入魔了？！」斥責過後，${fn}隨即朗聲大笑並攤牌：原來其家族乃低調的隱形富豪，那一晚純屬對你心理定力與真誠度的極端考驗。既然你通過了考驗，對方豪爽一揮手：「大學四年的學費由我全額承擔，我直接動用家族名校捐贈人脈資助你入讀美國哈佛大學！」`;
+  showSpecialChoice("💎 隱藏反轉（好感 100）｜隱形富豪的終極考驗",`${fn}（隱形富豪）`,story,"bg_mtr","char_long",[
+    {text:"✈️ 接受好友全額資助，直飛美國入讀哈佛大學！（進入隱藏結局）",cls:"gold-btn",fn:()=>{triggerHiddenSpecialEnding("harvard");}},
+    {text:"🇭🇰 婉拒保送，靠自己留港繼續 JUPAS／原定保送（+$5,000 獎學金）",cls:"primary",fn:()=>{state.money+=5000;appendLog(`💎 [隱形富豪的考驗] 婉拒哈佛保送，${fn} 欽佩你的骨氣致贈 $5,000 獎學金。`);onContinue();}}
+  ],"fx-petals","love");
+}
+
+function triggerHiddenSpecialEnding(mode){
+  state.phase="finished";
+  const isH=(mode==="harvard");
+  AudioEngine.playSfx(isH?"fanfare":"warn");
+  const hl=isH?"🏛️ 隱藏結局：哈佛奇蹟（Harvard University）":"💻 隱藏結局：代碼覺醒——逃離作者的劇本";
+  const sm=isH?`你通過了隱形富豪好友 ${bestieName()} 的終極考驗，獲全額資助直飛美國入讀哈佛大學，人生從此徹底改寫！`:"你識破了老師身為遊戲作者的真實身份，並企圖強行要求修改數據成為超級狀元，最終被暴怒的作者強制踢出 HTML 程式框架，獲得了真正的自由！";
+  const ach=isH?["🏛️ 哈佛全額資助","💎 隱形富豪摯友"]:["💻 代碼覺醒者","🧱 打破第四面牆"];
+  const goalPassed=state.goal?Boolean(state.goal.check(state,null)):false;
+  Codex.unlock(mode,isH?["sec_harvard"]:["sec_author"]);
+  appendLog("\n================================================\n"+hl+"\n"+sm+"\n================================================");
+  VN.setScene(isH?"bg_hall":"bg_corridor",isH?"fx-petals":"fx-burnout");
+  VN.setNPC(isH?"char_long":(isF()?"char_counselor":"char_misschan"),true);
+  VN.say(isH?"哈佛直通車":"系統強制中斷",`${hl} ${sm}`,isH?"love":"warn");
+  const lv=state.dseResult?state.dseResult.lv:{};
+  state.finalSummary={hl,sm,std5:state.dseResult?state.dseResult.std5:"—",lv,ach,le:isH?"✨ 真正的友誼，比任何分數都珍貴。":"⚡ 你已脫離程式碼的束縛。",goalPassed};
+  const fin=document.getElementById("finishSection");
+  fin.innerHTML=`<div class="center-glass gold"><div class="cg-step">v10.0 隱藏終極反轉結局</div><h3 class="cg-title">${hl}</h3><p style="font-size:13px;margin:0 0 8px;color:#e2e8f0;">${sm}</p><div class="ach-row">${ach.map(a=>`<span class="ach-badge">${a}</span>`).join("")}</div>${state.goal?`<div class="cg-desc">🎯 挑戰目標【${state.goal.title}】：${goalPassed?"✅ 挑戰成功！已於人生卡加蓋金色榮譽印章。":"❌ 未能達成。"}</div>`:""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button id="downloadCardBtn" class="float-btn gold-btn" style="text-align:center;">📸 下載放榜人生卡</button><button id="playAgainBtn" class="float-btn primary" style="text-align:center;">🔄 再玩一局</button></div></div>`;
+  document.getElementById("downloadCardBtn").onclick=()=>{AudioEngine.playSfx("click");downloadLifeCard();};
+  document.getElementById("playAgainBtn").onclick=()=>{AudioEngine.playSfx("click");openOnboard();};
+  renderUI();
+}
+function startGame(chosenGoal=null){
+  const name=(document.getElementById("obName").value||document.getElementById("nameInput").value||"Alex").trim(),bg=obCfg.bg||document.getElementById("bgSelect").value,gender=obCfg.gender||document.getElementById("genderSelect").value;
+  document.getElementById("nameInput").value=name;document.getElementById("bgSelect").value=bg;document.getElementById("genderSelect").value=gender;
   const initMoney=bg==="tiger"?1800:bg==="grassroots"?400:1200,allowance=bg==="tiger"?700:bg==="grassroots"?200:600;
-  state={name,bg,allowance,termIndex:0,doneTasks:{t1:false,t2:false,t3:false,t4:true},subjects:{CHI:20,ENG:18,MATH:22},apt:{lang:0,sci:0,biz:0},affinity:{},electives:[],droppedElective:null,startedWith3X:false,wellbeing:76,money:initMoney,mockStability:0,npc:{classmate:10,teacher:10,counselor:10},love:{decided:false,dating:false,brokenUp:false,stability:0,focusBuff:false},burnoutCount:0,bestEvent:{title:"無",gain:-999,term:""},worstTerm:{term:"無",drop:0,reason:"全程平穩"},termStartWellbeing:76,flags:{allowanceCut:false,forcedSubject:false,passionSubject:false,oeaLeader:false,eliteClass:false,sbaExhausted:false,noiseTired:false,tipHit:false,selfDoubt:false,loveShield:false},phase:"tasks",eventQueue:[],dseResult:null,finalSummary:null};
+  state={name,bg,gender,allowance,termIndex:0,doneTasks:{t1:false,t2:false,t3:false,t4:true},subjects:{CHI:20,ENG:18,MATH:22},apt:{lang:0,sci:0,biz:0},affinity:{},electives:[],droppedElective:null,startedWith3X:false,wellbeing:76,money:initMoney,mockStability:0,npc:{classmate:10,teacher:10,counselor:10},bondStage:{classmate:0,teacher:0,counselor:0},tutorCount:0,goal:chosenGoal,love:{decided:false,dating:false,brokenUp:false,stability:0,focusBuff:false},burnoutCount:0,bestEvent:{title:"無",gain:-999,term:""},worstTerm:{term:"無",drop:0,reason:"全程平穩"},termStartWellbeing:76,flags:{allowanceCut:false,forcedSubject:false,passionSubject:false,oeaLeader:false,eliteClass:false,sbaExhausted:false,noiseTired:false,tipHit:false,selfDoubt:false,loveShield:false,secretsBuzz:false,idolRoute:false,cuhkSndas:null,stockCuriosity:false,stockRoute:false,nvdaOffer:null,hidPoor:false,hidTired:false,expelled:false},runEvents:drawRunEvents(),phase:"tasks",eventQueue:[],dseResult:null,finalSummary:null};
   logEl.textContent="";
-  appendLog(`=== HKDSE Life Simulator v8 浮動版｜學生：${name} ===\n【第 1 學期：${getTermLabel(0)}】開始！`);
+  appendLog(`=== HKDSE Life Simulator v10.0 浮動版｜學生：${name} ===${chosenGoal?`\n🎯 人生目標卡：【${chosenGoal.title}】— ${chosenGoal.desc}`:""}\n【第 1 學期：${getTermLabel(0)}】開始！`);
   VN.setScene("bg_classroom_day");VN.setMC(false);VN.setNPC("");
   VN.say("旁白",`九月的陽光灑進香港中學課室。${name}，你的六年 DSE 青春物語正式展開！`);
   renderUI();
@@ -425,7 +914,7 @@ function renderT1Buttons(){
 }
 
 function renderUI(){
-  if(!state)return;
+  if(!state||!state.subjects)return;
   state.wellbeing=clamp(state.wellbeing,0,100);state.money=Math.max(0,state.money);
   if(state.love.dating)state.love.stability=clamp(state.love.stability,0,100);
   const tl=state.phase==="finished"?"2026 DSE 終局":state.phase==="jupas"?"放榜夜 JUPAS":getTermLabel(state.termIndex),avg=avgStudy(),wb=Math.round(state.wellbeing);
@@ -436,12 +925,15 @@ function renderUI(){
   document.getElementById("hudMoney").textContent=`$${state.money}`;
   const hl=document.getElementById("hudLoveWrap");
   if(state.love.dating){hl.style.display="inline-flex";document.getElementById("hudLove").textContent=state.love.stability;}else hl.style.display="none";
+  const hg=document.getElementById("hudGoalWrap");if(state.goal){hg.style.display="inline-flex";document.getElementById("hudGoal").textContent=state.goal.title;}else hg.style.display="none";
   document.getElementById("mTermProgress").textContent=state.phase==="finished"?"已完成 12 / 12 學期":`第 ${state.termIndex+1} / 12 學期`;
   document.getElementById("mStudyLabel").textContent=`${getStudyLabel(avg)}（均分 ${avg.toFixed(1)}）`;
   document.getElementById("mElectives").textContent=state.electives.length?`${state.electives.length}X：${state.electives.join("、")}`:"尚未選擇";
-  document.getElementById("npcClassmate").textContent=state.npc.classmate;
-  document.getElementById("npcTeacher").textContent=state.npc.teacher;
-  document.getElementById("npcCounselor").textContent=state.npc.counselor;
+  document.getElementById("npcBestieLabel").textContent=isF()?"👧 Chloe":"👦 阿朗";
+  document.getElementById("t3BestieBtn").textContent=isF()?"👧 約 Chloe 去 Cafe 操數理與選修題":"👦 約阿朗拆解數理與選修題";
+  document.getElementById("npcClassmate").textContent=`${state.npc.classmate}/100`;
+  document.getElementById("npcTeacher").textContent=`${state.npc.teacher}/100`;
+  document.getElementById("npcCounselor").textContent=`${state.npc.counselor}/100`;
   document.getElementById("mSubjectsGrid").innerHTML=activeSubjects().map(k=>`<div class="m-subj-card"><strong>${SUBJ_NAME[k]}</strong>熟練度 ${(state.subjects[k]||0).toFixed(1)}（約 Lv.${lvlStr(rawToLevel(state.subjects[k]||0))}）</div>`).join("");
 
   renderT1Buttons();
@@ -453,7 +945,7 @@ function renderUI(){
   steps.forEach(x=>{const d=state.doneTasks[x.k],a=act&&x.k===act.k;document.getElementById(x.p).className="step-pill"+(d?" done":a?" active":"");document.getElementById(x.c).style.display=a?"flex":"none";});
   if(!isSenior())document.getElementById("cardT4").style.display="none";
 
-  const showFlex={taskSection:"tasks",eventSection:"events"},showBlock={mockSection:"mock",electiveSection:"electives",jupasSection:"jupas",finishSection:"finished"};
+  const showFlex={taskSection:"tasks",eventSection:"events",specialSection:"special"},showBlock={mockSection:"mock",electiveSection:"electives",jupasSection:"jupas",finishSection:"finished"};
   Object.keys(showFlex).forEach(id=>document.getElementById(id).style.display=state.phase===showFlex[id]?"flex":"none");
   Object.keys(showBlock).forEach(id=>document.getElementById(id).style.display=state.phase===showBlock[id]?"block":"none");
   document.getElementById("t2RestBtn").disabled=state.money<100;
@@ -464,30 +956,61 @@ function renderUI(){
   const add=(t,c)=>{const s=document.createElement("span");s.className=`mini-tag ${c}`;s.textContent=t;row.appendChild(s);};
   if(state.electives.length===3)add("3X高壓","debuff");if(state.droppedElective)add(`已Drop ${state.droppedElective}`,"");
   if(state.flags.eliteClass)add("精英班","buff");if(state.flags.oeaLeader)add("OEA履歷","buff");
-  if(state.flags.loveShield)add("八大之約","love");if(state.love.dating)add("拍拖中💗","love");if(state.wellbeing<25)add("過勞反噬","debuff");
+  if(state.flags.loveShield)add("八大之約","love");if(state.flags.idolRoute)add("✨兼職星途","love");if(state.flags.cuhkSndas)add("👑中大SNDAS保送","buff");if(state.flags.stockRoute)add("📉兼職炒美股","love");if(state.flags.nvdaOffer)add("📈三大特別保送","buff");if(state.love.dating)add("拍拖中💗","love");if(state.wellbeing<25)add("過勞反噬","debuff");
 }
 
-function afterTask(spk,m,bg,npc="",st=""){appendLog(`[日常] ${m}`);state.wellbeing=clamp(state.wellbeing,0,100);if(bg)VN.setScene(bg);VN.setNPC(npc,!!npc);VN.say(spk,m,st);if(state.doneTasks.t1&&state.doneTasks.t2&&state.doneTasks.t3&&(!isSenior()||state.doneTasks.t4))startTermEvents();else renderUI();}
-function doT1(mode){if(state.phase!=="tasks"||state.doneTasks.t1||(mode==="cram"&&state.money<300))return;AudioEngine.playSfx("click");state.doneTasks.t1=true;const is3X=state.electives.length===3,dil=is3X?.85:1;let cost=mode==="cram"?17:mode==="balanced"?(is3X?13:9):10;if(state.flags.eliteClass)cost+=2;if(state.flags.forcedSubject)cost+=2;if(state.love.focusBuff)cost=Math.round(cost*.88);if(state.flags.loveShield)cost=Math.round(cost*.88);let note="";if(mode==="steady")note=addSubj(state,{ALL:2.2*dil});else if(mode==="cram"){state.money-=300;note=addSubj(state,{ALL:3.4*dil});}else if(mode==="core")note=addSubj(state,{CHI:3.4,ENG:3.6,MATH:1.0,ELEC:-.6});else if(mode==="elec")note=addSubj(state,{MATH:3.0,ELEC:3.5*dil,ENG:-.7,CHI:-.4});else note=addSubj(state,{ALL:2.3*dil});state.wellbeing-=cost;const lm={steady:"穩步自溫",cram:"高強度名師補習",core:"主攻中英文核心科",elec:"主攻數理與選修科",balanced:"全科均衡推進"};afterTask(state.name,`你選擇了「${lm[mode]}」，`+(note||"各科實力按你的分配出現變化。"),mode==="cram"?"bg_bedroom":"bg_classroom_eve","");}
+function afterTask(spk,m,bg,npc="",st=""){appendLog(`[日常] ${m}`);state.wellbeing=clamp(state.wellbeing,0,100);if(bg)VN.setScene(bg);VN.setNPC(npc,!!npc);VN.say(spk,m,st);const pb=checkPendingBond();if(pb){runBondEvent(pb.who,pb.stage,()=>{if(state.doneTasks.t1&&state.doneTasks.t2&&state.doneTasks.t3&&(!isSenior()||state.doneTasks.t4))startTermEvents();else{state.phase="tasks";renderUI();}});return;}if(state.doneTasks.t1&&state.doneTasks.t2&&state.doneTasks.t3&&(!isSenior()||state.doneTasks.t4))startTermEvents();else renderUI();}
+function doT1(mode){if(state.phase!=="tasks"||state.doneTasks.t1||(mode==="cram"&&state.money<300))return;AudioEngine.playSfx("click");state.doneTasks.t1=true;const is3X=state.electives.length===3,dil=is3X?.90:1;let cost=mode==="cram"?17:mode==="balanced"?(is3X?13:9):10;if(state.flags.eliteClass)cost+=2;if(state.flags.forcedSubject)cost+=2;if(state.love.focusBuff)cost=Math.round(cost*.88);if(state.flags.loveShield)cost=Math.round(cost*.88);let note="";if(mode==="steady")note=addSubj(state,{ALL:2.2*dil});else if(mode==="cram"){state.money-=300;state.tutorCount++;note=addSubj(state,{ALL:3.4*dil});}else if(mode==="core")note=addSubj(state,{CHI:3.4,ENG:3.6,MATH:1.0,ELEC:-.6});else if(mode==="elec")note=addSubj(state,{MATH:3.0,ELEC:3.5*dil,ENG:-.7,CHI:-.4});else note=addSubj(state,{ALL:2.3*dil});state.wellbeing-=cost;const lm={steady:"穩步自溫",cram:"高強度名師補習",core:"主攻中英文核心科",elec:"主攻數理與選修科",balanced:"全科均衡推進"};afterTask(state.name,`你選擇了「${lm[mode]}」，`+(note||"各科實力按你的分配出現變化。"),mode==="cram"?"bg_bedroom":"bg_classroom_eve","");}
 function doT2(mode){if(state.phase!=="tasks"||state.doneTasks.t2||(mode==="rest"&&state.money<100))return;AudioEngine.playSfx("click");state.doneTasks.t2=true;if(mode==="rest"){state.money-=100;state.wellbeing+=14;addSubj(state,{ALL:-.5});afterTask("港式茶餐廳","在街角茶記歎杯凍檸茶配菠蘿油，身心大幅回血！","bg_cafe","");}else{state.wellbeing+=6.5;addSubj(state,{ENG:1.2});afterTask(state.name,"黃昏散步聽英語 Podcast，舒緩壓力兼維持語感。","bg_mtr","");}}
-function doT3(mode){if(state.phase!=="tasks"||state.doneTasks.t3)return;AudioEngine.playSfx("click");state.doneTasks.t3=true;if(mode==="parttime"){state.money+=500;state.wellbeing-=8;addSubj(state,{ALL:-.4});afterTask("週末兼職","辛苦兼職賺取 $500 生活費，少了點溫書時間。","bg_cafe","");}else if(mode==="classmate"){state.npc.classmate+=10;state.wellbeing+=6;addSubj(state,{MATH:1.8,ELEC:1.6});afterTask("同學阿朗","「呢條數咁樣計快好多！下次再一齊操卷！」數理與選修提升。","bg_classroom_eve","char_long");}else if(mode==="teacher"){state.npc.teacher+=10;state.wellbeing-=4;addSubj(state,{CHI:2.0,ENG:2.2});afterTask("Miss Chan","「呢段論證再收緊少少就拎到 5*，唔好急，慢慢改好佢。」中英文盲點清晰不少。","bg_corridor","char_misschan");}else{state.npc.counselor+=10;state.wellbeing+=10;const m=state.flags.selfDoubt?(state.flags.selfDoubt=false,"「你已經好努力喇，唔好一個人硬撐。」你走出了自我懷疑的陰霾。"):"「飲杯熱茶先，深呼吸，一步步嚟。」焦慮大幅緩解。";afterTask("輔導老師",m,"bg_corridor","char_counselor");}}
-function doT4(mode){if(state.phase!=="tasks"||!isSenior()||state.doneTasks.t4)return;if((mode==="weak"&&state.money<350)||(mode==="mock"&&state.money<250))return;AudioEngine.playSfx("click");state.doneTasks.t4=true;if(mode==="weak"){state.money-=350;state.wellbeing-=7;const wk=getWeakest(state),w=addSubj(state,{[wk]:4.8});afterTask("單科補底班",w||`針對最弱的【${SUBJ_NAME[wk]}】重點操練，實力大幅拉升！`,"bg_studyroom","");}else if(mode==="mock"){state.money-=250;state.wellbeing-=10;state.mockStability+=1;const w=addSubj(state,{ALL:1.8});afterTask("大型 Mock 班",w||"完成校外大型模擬試操卷，全科微升並降低臨場失常浮動！","bg_hall","");}else if(mode==="group"){state.wellbeing+=3;const wk=getWeakest(state),b=(state.npc.classmate>=25||state.love.dating)?2.6:1.0;addSubj(state,{[wk]:b});afterTask("自修室溫書組",b>1.5?`和戰友互相抽背，【${SUBJ_NAME[wk]}】進步不少！`:"自修室氣氛稍散漫，進度有限。","bg_studyroom",state.love.dating?"char_crush":"char_long");}else{state.wellbeing+=16;addSubj(state,{ALL:-.6});afterTask(state.name,"執行「週末徹底放空日」，身心大幅回血！","bg_cafe","");}}
+function doT3(mode){if(state.phase!=="tasks"||state.doneTasks.t3)return;AudioEngine.playSfx("click");state.doneTasks.t3=true;if(mode==="parttime"){state.money+=500;state.wellbeing-=8;addSubj(state,{ALL:-.4});afterTask("週末兼職","辛苦兼職賺取 $500 生活費，少了點溫書時間。","bg_cafe","");}else if(mode==="classmate"){addNpcRel("classmate",10);state.wellbeing+=6;addSubj(state,{MATH:1.8,ELEC:1.6});afterTask(isF()?"閨蜜 Chloe":"同學阿朗",`「${getT3Line("classmate")}」數理與選修實力提升。`,isF()?"bg_cafe":"bg_classroom_eve","char_long");}else if(mode==="teacher"){addNpcRel("teacher",10);state.wellbeing-=4;addSubj(state,{CHI:2.0,ENG:2.2});afterTask("Miss Chan",`「${getT3Line("teacher")}」中英文盲點清晰不少。`,"bg_corridor","char_misschan");}else{addNpcRel("counselor",10);state.wellbeing+=10;const m=state.flags.selfDoubt?(state.flags.selfDoubt=false,"「你已經十分努力了，無須獨自硬撐。」你走出了自我懷疑的陰霾。"):`「${getT3Line("counselor")}」焦慮大幅緩解。`;afterTask("輔導老師",m,"bg_corridor","char_counselor");}}
+function doT4(mode){if(state.phase!=="tasks"||!isSenior()||state.doneTasks.t4)return;if((mode==="weak"&&state.money<350)||(mode==="mock"&&state.money<250))return;AudioEngine.playSfx("click");state.doneTasks.t4=true;if(mode==="weak"){state.money-=350;state.tutorCount++;state.wellbeing-=7;const wk=getWeakest(state),w=addSubj(state,{[wk]:4.8});afterTask("單科補底班",w||`針對最弱的【${SUBJ_NAME[wk]}】重點操練，實力大幅拉升！`,"bg_studyroom","");}else if(mode==="mock"){state.money-=250;state.tutorCount++;state.wellbeing-=10;state.mockStability+=1;const w=addSubj(state,{ALL:1.8});afterTask("大型 Mock 班",w||"完成校外大型模擬試操卷，全科微升並降低臨場失常浮動！","bg_hall","");}else if(mode==="group"){state.wellbeing+=3;const wk=getWeakest(state),b=(state.npc.classmate>=25||state.love.dating)?2.6:1.0;addSubj(state,{[wk]:b});afterTask("自修室溫書組",b>1.5?`和戰友互相抽背，【${SUBJ_NAME[wk]}】進步不少！`:"自修室氣氛稍散漫，進度有限。","bg_studyroom",state.love.dating?"char_crush":"char_long");}else{state.wellbeing+=16;addSubj(state,{ALL:-.6});afterTask(state.name,"執行「週末徹底放空日」，身心大幅回血！","bg_cafe","");}}
 
-function startTermEvents(){state.phase="events";const t=state.termIndex;state.eventQueue=[{stepLabel:"劇情事件 1/3",type:"normal",...MICRO_EVENTS[t]},{stepLabel:"劇情事件 2/3",type:"normal",...getCoreEvent(t,state)},{stepLabel:"劇情事件 3/3",...getThirdEvent(t)}];renderCurrentEvent();}
+function getSpecialBranchEvent(t,s){
+  if(isF()){
+    if(t===5)return{bg:"bg_corridor",npc:"char_long",spk:"女生更衣室",type:"love",title:"女生更衣室的 Secrets 猛料",desc:"「PE 堂後女生更衣室，幾個八卦同學低聲討論：有人昨晚匿名投稿 @hk_school_secrets，貼出你的背影照問『港版張員瑛係咪收緊鄰校校草做兵？』，仲酸你功課靠抄。Chloe 翻個白眼問：『OMG, literally obsessed! 要唔要出去開記招澄清呀？』」",choices:[{text:"🎭 笑住推開門「加入戰局」，高情商轉移視線兼套料",fn:st=>{addSubj(st,{CHI:1.2,ENG:1.2,MATH:1.2});st.wellbeing+=3;st.npc.classmate+=4;return"你大方借鏡補潤唇膏兼四兩撥千斤化解，八卦女生尷尬之餘順口爆了幾個 UT 貼士給你！";}},{text:"💅 同 Chloe 一唱一和，優雅霸氣壓場",fn:st=>{st.npc.classmate+=10;st.wellbeing+=8;st.flags.secretsBuzz=true;return"Chloe 一句流利英文反擊令全場鴉雀無聲，路人同學覺得你氣場十足紛紛偷偷 Follow 你 IG！";}},{text:"🎧 戴返 AirPods 拉走 Chloe 買燒賣，用成績收佢哋皮（$30）",fn:st=>{st.money=Math.max(0,st.money-30);addSubj(st,{ENG:1.5,MATH:1.2});st.wellbeing-=2;return"你懶得泥漿摔角，去小食部歎完燒賣就去狂操 Past Paper，派卷後流言不攻自破。";}}]};
+    if(t===7)return{bg:"bg_cafe",fx:"fx-petals",npc:"char_long",spk:"星探 DM",type:"love",title:"Reels 一夜破 50 萬！星探 DM 邀約出道",desc:(s.flags.secretsBuzz?"「承接之前 Secrets Page 的全校熱話，":"「")+"放學後 Chloe 在銅鑼灣幫你拍的 15 秒校服轉場 Reels 一夜衝破 50 萬點擊！翌日早上，一間知名港韓合資經理人公司 DM 你，邀你簽約做兼職練習生兼 KOL（開出高薪車馬費，但通告頻繁）。」",choices:[{text:"🌟 簽約半工讀出道（即時 +$1500，之後每學期 +$600／身心 -6）",fn:st=>{st.money+=1500;st.flags.idolRoute=true;st.wellbeing-=4;return"你簽下兼職練習生合約，瞬間成為校園焦點！";}},{text:"💼 唔簽死約，只當素人間中接小廣告（+$600）",fn:st=>{st.money+=600;st.wellbeing+=4;return"賺了一筆可觀零用錢又保住自由，照常按部就班備戰 DSE。";}},{text:"🔒 將 IG 轉 Private，全心衝刺 DSE",fn:st=>{addSubj(st,{ALL:1.5});st.wellbeing+=3;st.npc.teacher+=8;return"你果斷拒絕名利誘惑，Miss Chan 知道後對你的自律讚不絕口！";}}]};
+    if(t===10&&s.flags.idolRoute){
+      const mapCuhk=e=>["Economics","BAFS"].includes(e)?{code:"JS4202",uni:"香港中文大學 CUHK",name:"工商管理學士綜合課程 (SNDAS 保送)"}:e==="ICT"?{code:"JS4412",uni:"香港中文大學 CUHK",name:"計算機科學與工程 (SNDAS 保送)"}:{code:"JS4858",uni:"香港中文大學 CUHK",name:"新聞與傳播學 (SNDAS 保送)"};
+      const bestE=s.electives.reduce((m,e)=>(s.subjects[e]||0)>(s.subjects[m]||0)?e:m,s.electives[0]||"Economics");
+      const sc=+(s.subjects[bestE]||0).toFixed(1),target=mapCuhk(bestE),pass=(sc>=80&&s.wellbeing>=35);
+      return{bg:"bg_corridor",npc:"char_misschan",spk:"教員室最後通牒",type:"love",title:"星途與校規的最後通牒",desc:`「臨近 DSE，你因頻繁接商單早退兼穿校服出鏡被校方約見。訓導主任警告若無法證明學業達標將勒令退學！當前最強選修【${SUBJ_NAME[bestE]}】熟練度 ${sc}（門檻 ≥ 80）、身心 ${Math.round(s.wellbeing)}（門檻 ≥ 35）。」`,choices:[{text:pass?`👑 提交成績表與自媒體作品集，爭取【${target.name}】保送！`:"💔 面對校方與經理人公司的最後裁決……",fn:st=>{if(pass){st.flags.cuhkSndas={...target,subj:bestE};st.wellbeing=clamp(st.wellbeing+15,0,100);return`奇蹟逆轉！Miss Chan 力排眾議助你獲中大 SNDAS 直接錄取資格【${target.name}】！`;}st.flags.expelled="female";return"身心透支加上成績未達標，網民公審與經理人雪藏同時爆發，校方正式勒令退學！";}}]};
+    }
+  }else{
+    if(t===5)return{bg:"bg_cafe",npc:"char_long",spk:"放學茶記",type:"normal",title:"連登財經台與阿朗的「明燈」",desc:"「放學後阿朗神秘兮兮拉你睇連登財經台，炫耀自己用利是錢開了模擬倉買美股，仲極力吹捧 AI 晶片龍頭 Nvidia（NVDA）『必升無疑，買完等財自』。」",choices:[{text:"笑佢發白日夢，專心計返數學卷",fn:st=>{const w=addSubj(st,{MATH:1.5});st.wellbeing+=2;return w||"不理股海浮沉，專心打好數學基礎。";}},{text:"跟阿朗研究美股 App 介面，暗中記低操作",fn:st=>{st.npc.classmate+=8;st.wellbeing+=4;st.flags.stockCuriosity=true;return"二人越講越興奮，你對美股買賣介面瞭如指掌。";}},{text:"請阿朗食魚蛋，聽佢講解財經新聞（$50）",fn:st=>{st.money=Math.max(0,st.money-50);st.wellbeing+=6;st.apt.biz+=2;return"聽完不少市場新聞，商業觸覺提升。";}}]};
+    if(t===7)return{bg:"bg_bedroom",npc:"char_long",spk:"美股震撼彈",type:"love",title:"📉 手殘㩒錯「做空」！一夜暴富的少年淡友",desc:(s.flags.stockCuriosity?"「想起之前同阿朗研究過的美股 App，":"「")+"你半夜眼瞓想用利是錢 All-in 買入 Nvidia（NVDA），點知睇錯英文介面竟然手殘㩒錯『Short（做空）』兼開了槓桿！點知翌日清晨全球爆出黃仁勳出軌醜聞兼辭職風波，NVDA 股價單日急瀉、市值蒸發數千億，你的烏龍空單竟一夜狂賺巨款！」",choices:[{text:"📈 乘勝追擊！繼續炒美股做兼職操盤手（即時 +$2000，每學期 +$700／身心 -6）",fn:st=>{st.money+=2000;st.flags.stockRoute=true;st.wellbeing-=4;return"你在連登被封為『少年大淡友』，瞬間銀包暴漲！";}},{text:"💰 見好就收！即時平倉落袋為安（+$800）",fn:st=>{st.money+=800;st.wellbeing+=5;return"果斷套現離場，金盆洗手專心準備 DSE！";}},{text:"🙏 嚇親！把本金退回戶口刪掉 App",fn:st=>{addSubj(st,{ALL:1.5});st.wellbeing+=4;st.npc.counselor+=6;return"經歷過山車後徹底醒悟，全心回到書本上。";}}]};
+    if(t===10&&s.flags.stockRoute){
+      const pool=activeSubjects().filter(k=>["MATH","Economics","BAFS","ICT"].includes(k));
+      const bestS=pool.reduce((m,k)=>(s.subjects[k]||0)>(s.subjects[m]||0)?k:m,pool[0]||"MATH");
+      const sc=+(s.subjects[bestS]||0).toFixed(1),pass=(sc>=80&&s.wellbeing>=35);
+      const target=bestS==="MATH"?{code:"JS6781",uni:"香港大學 HKU",name:"理學士(計量金融 QFin 特別保送)"}:{code:"JS5313",uni:"香港科技大學 HKUST",name:"環球商業管理 (GBUS 特別保送)"};
+      return{bg:"bg_corridor",npc:"char_misschan",spk:"教員室生死戰",type:"love",title:"⚡ 黃仁勳突然復職！30% 夾淡倉生死戰",desc:`「董事會突然宣佈黃仁勳火速復職，NVDA 股價盤前狂飆逾 30%！你在上堂慌忙開手機補倉被訓導主任當場斷正。當前最強數商科【${SUBJ_NAME[bestS]}】熟練度 ${sc}（門檻 ≥ 80）、身心 ${Math.round(s.wellbeing)}（門檻 ≥ 35）。」`,choices:[{text:pass?`👑 亮出對沖止蝕紀錄與研究報告，爭取【${target.name}】保送！`:"💔 面對爆倉與校方的最終裁決……",fn:st=>{if(pass){st.flags.nvdaOffer={...target,subj:bestS};st.wellbeing=clamp(st.wellbeing+15,0,100);return`你早已憑紮實數商功底設好止蝕並寫出深度風險報告，獲校長破格推薦【${target.name}】！`;}st.flags.expelled="male";return"空單一夜間被 30% 暴漲夾爆倉兼上堂違規炒股，校方最終作出勒令退學處分！";}}]};
+    }
+  }
+  return null;
+}
+function getHiddenStateEvent(s){
+  if(!s.flags.hidPoor&&s.money<150&&s.termIndex>=2){s.flags.hidPoor=true;return{bg:"bg_mtr",npc:"",spk:"屋邨舊書攤",type:"normal",title:"🪙 隱藏奇遇：屋邨舊書攤的 5** 寶藏",desc:"「銀包見底時路過屋邨二手書店，竟然發現一整套前屆狀元留低的絕版真題筆記，老闆只收 $20！」",choices:[{text:"即時入手精讀（$20）",fn:st=>{st.money=Math.max(0,st.money-20);const wk=getWeakest(st);addSubj(st,{[wk]:4.0});st.wellbeing+=6;return`雪中送炭！【${SUBJ_NAME[wk]}】實力暴漲！`;}},{text:"留返 $20 食個麵包，靠自己硬撐",fn:st=>{st.wellbeing+=4;return"省下每一分錢，心裡踏實了些。";}}]};}
+  if(!s.flags.hidTired&&s.wellbeing<32&&s.termIndex>=3){s.flags.hidTired=true;return{bg:"bg_bedroom",npc:"char_long",spk:"凌晨三點",type:"love",title:"🌫️ 隱藏觸發：凌晨三點的微風",desc:`「溫書溫到頭暈眼花時，${bestieName()}突然傳來語音關心：『唔好再死撐喇，快啲合埋書瞓覺啦！』」`,choices:[{text:"聽勸即刻合書瞓一覺，大幅回血",fn:st=>{st.wellbeing=clamp(st.wellbeing+18,0,100);return"一覺醒來元氣大復，避開了過勞崩潰！";}},{text:"咬牙硬撐到底，多溫一小時",fn:st=>{addSubj(st,{ALL:1.5});st.wellbeing-=8;return"硬擠出最後一點分數，但身體瀕臨極限。";}}]};}
+  return null;
+}
+function startTermEvents(){state.phase="events";const t=state.termIndex,q=[{type:"normal",...state.runEvents[t]},{type:"normal",...getCoreEvent(t,state)},{...getThirdEvent(t)}],sp=getSpecialBranchEvent(t,state),hd=getHiddenStateEvent(state);if(sp)q.push(sp);if(hd)q.push(hd);state.eventQueue=q.map((e,i)=>({stepLabel:`劇情事件 ${i+1}/${q.length}`,...e}));renderCurrentEvent();}
 function renderCurrentEvent(){
-  renderUI();const ev=state.eventQueue[0];if(ev.type==="love")AudioEngine.playSfx("love");
-  VN.setScene(ev.bg||"bg_classroom_day",ev.fx||"");VN.setNPC(ev.npc||"",!!ev.npc);VN.say(ev.spk||ev.title,ev.desc,ev.type==="love"?"love":"");
+  renderUI();const ev=state.eventQueue[0],tx=s=>isF()?s.replace(/阿朗/g,"Chloe"):s;if(ev.type==="love")AudioEngine.playSfx("love");
+  VN.setScene(ev.bg||"bg_classroom_day",ev.fx||"");VN.setNPC(ev.npc||"",!!ev.npc);VN.say(tx(ev.spk||ev.title),tx(ev.desc),ev.type==="love"?"love":"");
   const sec=document.getElementById("eventSection");
-  sec.innerHTML=`<div class="step-row"><span class="step-title">${ev.stepLabel}｜${ev.title}</span></div>`;
-  ev.choices.forEach(ch=>{const b=document.createElement("button");b.className="float-btn"+(ev.type==="love"?" love-btn":"");b.textContent=`▸ ${ch.text}`;b.onclick=()=>{AudioEngine.playSfx("click");const p=avgStudy(),res=ch.fn(state),g=avgStudy()-p;if(g>state.bestEvent.gain)state.bestEvent={title:ev.title,gain:g,term:getTermLabel(state.termIndex)};appendLog(`[${ev.title}] ${res}`);state.eventQueue.shift();if(state.eventQueue.length)renderCurrentEvent();else finishTerm();};sec.appendChild(b);});
+  sec.innerHTML=`<div class="step-row"><span class="step-title">${ev.stepLabel}｜${tx(ev.title)}</span></div>`;
+  ev.choices.forEach(ch=>{const b=document.createElement("button");b.className="float-btn"+(ev.type==="love"?" love-btn":"");b.textContent=`▸ ${tx(ch.text)}`;b.onclick=()=>{AudioEngine.playSfx("click");const p=avgStudy(),res=ch.fn(state),g=avgStudy()-p;if(g>state.bestEvent.gain)state.bestEvent={title:ev.title,gain:g,term:getTermLabel(state.termIndex)};appendLog(`[${ev.title}] ${res}`);state.eventQueue.shift();if(state.flags.expelled){triggerExpelledEnding(state.flags.expelled);return;}if(state.eventQueue.length)renderCurrentEvent();else finishTerm();};sec.appendChild(b);});
 }
 
 function finishTerm(){
   state.flags.noiseTired=false;
-  if(state.npc.classmate>=35&&state.termIndex===7){addSubj(state,{MATH:2.5,ELEC:2.5});appendLog("✨ [貴人相助] 阿朗借出數理與選修精華筆記！");}
+  if(state.npc.classmate>=35&&state.termIndex===7){addSubj(state,{MATH:2.5,ELEC:2.5});appendLog(`✨ [貴人相助] ${bestieName()}借出數理與選修精華筆記！`);}
   if(state.npc.teacher>=35&&state.termIndex===8&&!state.flags.oeaLeader){state.flags.oeaLeader=true;appendLog("✨ [貴人相助] Miss Chan 替你寫了 JUPAS 校長推薦信！");}
+  if(state.flags.idolRoute&&state.termIndex>=8&&state.termIndex<=10){state.money+=600;state.wellbeing=clamp(state.wellbeing-6,0,100);appendLog("🌟 [星途通告] 兼職拍攝商單賺取 +$600，但通告頻繁消耗身心 -6。");}
+  if(state.flags.stockRoute&&state.termIndex>=8&&state.termIndex<=10){state.money+=700;state.wellbeing=clamp(state.wellbeing-6,0,100);appendLog("📉 [美股短炒] 兼職操作賺取外快 +$700，但每晚熬夜睇市消耗身心 -6。");}
   if(isSenior()&&state.electives.length===3){state.wellbeing=clamp(state.wellbeing-4.5,0,100);appendLog("📚 [3X 負荷] 同時修讀三科選修，身心額外消耗。");}
-  if(state.wellbeing<=0){state.burnoutCount++;AudioEngine.playSfx("warn");if(state.npc.counselor>=35){addSubj(state,{ALL:-2.5});state.wellbeing=40;appendLog("🧑‍⚕️ [危機煞車] 輔導老師介入減輕崩潰損失。");}else{addSubj(state,{ALL:-7.5});state.wellbeing=32;appendLog("🚨 [情緒崩潰] 長期死讀書令你崩潰停擺，全科大幅倒退！");}}
+  if(state.flags.bondFriendBoost&&isSenior()){addSubj(state,{MATH:.8,ELEC:.8});}
+  if(state.wellbeing<=0){if(state.flags.bondCollapseShield){state.flags.bondCollapseShield=false;state.wellbeing=45;appendLog("🛡️ [心靈防線] 輔導老師終極羈絆生效！成功抵銷一次情緒崩潰，身心回復至 45 且全科零倒扣！");}else{state.burnoutCount++;AudioEngine.playSfx("warn");if(state.npc.counselor>=35){addSubj(state,{ALL:-2.5});state.wellbeing=40;appendLog("🧑‍⚕️ [危機煞車] 輔導老師介入減輕崩潰損失。");}else{addSubj(state,{ALL:-7.5});state.wellbeing=32;appendLog("🚨 [情緒崩潰] 長期死讀書令你崩潰停擺，全科大幅倒退！");}}}
   else if(state.wellbeing<25){addSubj(state,{ALL:-2.5});AudioEngine.playSfx("warn");appendLog("⚠️ [持續失眠] 身心過低，各科實力自然倒退。");}
   const wbDrop=state.termStartWellbeing-state.wellbeing,scDrop=Math.max(wbDrop,state.wellbeing<25?25:0);
   if(scDrop>=state.worstTerm.drop&&scDrop>0)state.worstTerm={term:getTermLabel(state.termIndex),drop:Math.round(scDrop),reason:state.wellbeing<25?"身心跌破 25 過勞反噬":`單學期身心下滑 ${Math.round(wbDrop)} 點`};
@@ -513,9 +1036,14 @@ function showMockExam(tIdx){
 }
 
 function advanceToNextTerm(){
+  const isSum=state.termIndex%2===1;
+  if(isSum&&state.termIndex<11){runSummerProject();return;}
+  completeAdvanceToNextTerm();
+}
+function completeAdvanceToNextTerm(){
   AudioEngine.playSfx("bell");
   const isSum=state.termIndex%2===1;let al=state.allowance;if(state.flags.allowanceCut){al=Math.floor(al/2);state.flags.allowanceCut=false;}
-  state.wellbeing=clamp(state.wellbeing+(isSum?6.5:2.5),0,100);state.money+=al;
+  state.wellbeing=clamp(state.wellbeing+(isSum?0:2.5),0,100);state.money+=al;
   if(avgStudy()>=68){state.wellbeing=clamp(state.wellbeing-4,0,100);appendLog("📌 [高處不勝寒] 維持頂尖成績的無形壓力令假期難以放鬆。");}
   if(state.flags.sbaExhausted){state.wellbeing=clamp(state.wellbeing-9,0,100);state.flags.sbaExhausted=false;appendLog("⚠️ [熬夜伏筆] 通宵趕 SBA 的疲勞反噬浮現。");}
   appendLog(`--- ${isSum?"暑假":"寒假"}過渡：收到零用錢 $${al} ---`);
@@ -530,11 +1058,10 @@ function buildElectivesGrid(){
   const upd=()=>{const n=g.querySelectorAll("input:checked").length,ok=(n===2||n===3);bd.textContent=`已選 ${n} 科`;bd.className="mini-tag "+(ok?"buff":"");btn.disabled=!ok;btn.textContent=ok?`確認選擇 ${n} 科（${n}X），進入下學期`:"確認選修科（請選 2 或 3 科）";};
   AVAILABLE_ELECTIVES.forEach((s,i)=>{const lb=document.createElement("label");lb.className="glass-item elective-item";lb.innerHTML=`<input type="checkbox" value="${i}" /> <span>${s}</span>`;lb.querySelector("input").onchange=()=>{AudioEngine.playSfx("click");upd();};g.appendChild(lb);});upd();
 }
-
 function openDseAndJupasBoard(){
   appendLog("\n================================================\n🎓 2026 HKDSE 放榜日：真實成績單揭曉！\n================================================");
   const pen=state.wellbeing<25?14:state.wellbeing<40?6:0,tip=state.flags.tipHit?2.5:0,jit=Math.max(2,6-state.mockStability*2);
-  const lv={};activeSubjects().forEach(k=>{lv[k]=rawToLevel(state.subjects[k]+tip-pen+randInt(-jit,jit));});
+  const lv={};activeSubjects().forEach(k=>{let g=rawToLevel(state.subjects[k]+tip-pen+randInt(-jit,jit));if(state.bg==="grassroots")g=Math.min(g,6);lv[k]=g;});
   const csd=(avgStudy()-pen)>=26,std5=activeSubjects().map(k=>pts7(lv[k])).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);
   const el=state.electives.map(e=>lv[e]).sort((a,b)=>b-a);
   const p33=csd&&lv.CHI>=3&&lv.ENG>=3&&lv.MATH>=2&&el.length>=2&&el[0]>=3&&el[1]>=3;
@@ -552,25 +1079,32 @@ function openDseAndJupasBoard(){
     if(p.reqAll&&!p.reqAll.every(e=>state.electives.includes(e)))continue;
     const conv=p.scale===8.5?pts85:pts7;
     let w=activeSubjects().map(k=>conv(lv[k])*(p.w[k]||1)).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);
-    if(state.flags.oeaLeader)w+=.8;
+    if(state.flags.bondRecBoost)w+=1.4;else if(state.flags.oeaLeader)w+=.8;
     const diff=w-p.req;
     if(diff>=-3||isTop||isSuper)cands.push({...p,weighted:w,diff,risk:(isTop||isSuper||diff>=1.5)?"🟢 穩陣水泡":diff>=-1?"🟡 邊緣搏殺":"🔴 越級搏彩"});
   }
   cands.sort((a,b)=>(a.tier-b.tier)||(b.req-a.req));
   state.dseResult={lv,csd,std5,p33,p22,p2,isTop,isSuper,cands};
-  if(!cands.length){finalizeOutcome(null,"no_jupas");return;}
 
-  state.phase="jupas";AudioEngine.playSfx("bell");
-  VN.setScene("bg_hall");VN.setNPC("char_misschan",true);
-  VN.say("Miss Chan",`放榜了！你的最佳五科是 ${std5} 分。現在進入 48 小時 JUPAS 改選，記得在 Band A3 放一科穩陣水泡保底！`);
-  const sec=document.getElementById("jupasSection");
-  const chips=activeSubjects().map(k=>`<div class="glass-item"><strong>${SUBJ_NAME[k]}</strong>Level ${lvlStr(lv[k])}</div>`).join("");
-  const opts=cands.map((c,i)=>`<option value="${i}">[${c.risk}] ${c.uni.split(" ")[0]} ${c.name}（${c.weighted.toFixed(1)} / 線 ${c.req}${c.interview?"｜🎤":""}）</option>`).join("");
-  sec.innerHTML=`<div class="center-glass ${isTop||isSuper?"gold":""}"><div class="cg-step">放榜夜 48 小時改選｜Band A1–A3</div><h3 class="cg-title">🎓 2026 HKDSE 成績單（Best 5：${std5} 分）</h3><div class="grid-2">${chips}</div><div class="cg-desc">收分線將浮動 <strong>-1.0 至 +1.5 分</strong>；標有 <strong>🎤</strong> 含面試檢定。沒放水泡可能全滅！</div><div class="jupas-slot"><label for="selA1">Band A1</label><select id="selA1">${opts}</select></div><div class="jupas-slot"><label for="selA2">Band A2</label><select id="selA2">${opts}</select></div><div class="jupas-slot"><label for="selA3">Band A3</label><select id="selA3">${opts}</select></div><button id="lockJupasBtn" class="float-btn primary" style="text-align:center;margin-top:6px;">鎖定 JUPAS 改選，迎接八月派位！</button></div>`;
-  if(cands.length>1)document.getElementById("selA2").selectedIndex=1;
-  if(cands.length>2){const sf=cands.findIndex(c=>c.diff>=1.5);document.getElementById("selA3").selectedIndex=sf>=0?sf:2;}
-  document.getElementById("lockJupasBtn").onclick=()=>resolveMainRound([cands[+document.getElementById("selA1").value],cands[+document.getElementById("selA2").value],cands[+document.getElementById("selA3").value]]);
-  renderUI();
+  const proceedJupas=()=>{
+    if(!cands.length){const sp=state.flags.cuhkSndas||state.flags.nvdaOffer;if(sp){finalizeOutcome({...sp,tier:1,fw:"保送",cut:"保送"},state.flags.cuhkSndas?"中大 SNDAS 保送":"三大特別保送");return;}finalizeOutcome(null,"no_jupas");return;}
+    state.phase="jupas";AudioEngine.playSfx("bell");
+    VN.setScene("bg_hall");VN.setNPC("char_misschan",true);
+    VN.say("Miss Chan",`放榜了！你的最佳五科是 ${std5} 分。現在進入 48 小時 JUPAS 改選，記得在 Band A3 放一科穩陣水泡保底！`);
+    const sec=document.getElementById("jupasSection");
+    const chips=activeSubjects().map(k=>`<div class="glass-item"><strong>${SUBJ_NAME[k]}</strong>Level ${lvlStr(lv[k])}</div>`).join("");
+    const opts=cands.map((c,i)=>`<option value="${i}">[${c.risk}] ${c.uni.split(" ")[0]} ${c.name}（${c.weighted.toFixed(1)} / 線 ${c.req}${c.interview?"｜🎤":""}）</option>`).join("");
+    sec.innerHTML=`<div class="center-glass ${isTop||isSuper?"gold":""}"><div class="cg-step">放榜夜 48 小時改選｜Band A1–A3</div><h3 class="cg-title">🎓 2026 HKDSE 成績單（Best 5：${std5} 分）</h3><div class="grid-2">${chips}</div><div class="cg-desc">收分線將浮動 <strong>-1.0 至 +1.5 分</strong>；標有 <strong>🎤</strong> 含面試檢定。沒放水泡可能全滅！</div><div class="jupas-slot"><label for="selA1">Band A1</label><select id="selA1">${opts}</select></div><div class="jupas-slot"><label for="selA2">Band A2</label><select id="selA2">${opts}</select></div><div class="jupas-slot"><label for="selA3">Band A3</label><select id="selA3">${opts}</select></div><button id="lockJupasBtn" class="float-btn primary" style="text-align:center;margin-top:6px;">鎖定 JUPAS 改選，迎接八月派位！</button></div>`;
+    if(cands.length>1)document.getElementById("selA2").selectedIndex=1;
+    if(cands.length>2){const sf=cands.findIndex(c=>c.diff>=1.5);document.getElementById("selA3").selectedIndex=sf>=0?sf:2;}
+    document.getElementById("lockJupasBtn").onclick=()=>resolveMainRound([cands[+document.getElementById("selA1").value],cands[+document.getElementById("selA2").value],cands[+document.getElementById("selA3").value]]);
+    renderUI();
+  };
+
+  const oppT=isF()?"counselor":"teacher";
+  const checkFriend=()=>{if(state.npc.classmate>=100&&!state.flags.donePostFriend){state.flags.donePostFriend=true;runPostDSEFriendFinale(proceedJupas);}else proceedJupas();};
+  if(state.npc[oppT]>=100&&!state.flags.donePostTeacher){state.flags.donePostTeacher=true;runPostDSEAuthorFinale(oppT,checkFriend);}
+  else checkFriend();
 }
 
 function resolveMainRound(picks){
@@ -583,6 +1117,8 @@ function resolveMainRound(picks){
     if(isTop||isSuper||fw>=cut){offer={...p,fw,cut,iv};band=b;appendLog(`✅ ${b}【${p.uni} ${p.name}】錄取！（${fw} ≥ ${cut}）`);break;}
     appendLog(`❌ ${b}【${p.uni} ${p.name}】落空（${fw} < ${cut}）`);
   }
+  const spOff=state.flags.cuhkSndas||state.flags.nvdaOffer;
+  if(!offer&&spOff){offer={...spOff,tier:1,fw:"保送",cut:"保送"};band=state.flags.cuhkSndas?"中大 SNDAS 保送":"三大特別保送";appendLog(`👑 [特別保送生效] 雖然 Band A 落空，但你憑保送資格直接錄取【${offer.uni} ${offer.name}】！`);}
   finalizeOutcome(offer,offer?band:"band_a_wipeout",ivLog);
 }
 
@@ -593,7 +1129,7 @@ function finalizeOutcome(offer,status,ivLog=[]){
   const ach=[];
   if(isSuper)ach.push("👑 2026 超級狀元");else if(isTop)ach.push("🏆 2026 狀元");else if(offer&&offer.tier===1)ach.push("🥇 三大精英");else if(offer&&offer.tier===2)ach.push("🥈 五大之光");else if(offer)ach.push("🥉 八大資助學士");
   if(status==="Band A1")ach.push("🎯 Band A1 狙擊手");if(status==="Band A3")ach.push("🛟 水泡救命王");if(status==="band_a_wipeout")ach.push("💔 Band A 全滅");
-  if(state.burnoutCount===0)ach.push("🛡️ 零崩潰大師");if(state.love.dating&&offer&&state.love.stability>=70)ach.push("💗 神仙眷侶");if(state.bg==="grassroots"&&offer)ach.push("💼 基層逆襲");
+  if(state.flags.cuhkSndas)ach.push("⭐ 中大星途學霸");if(state.flags.nvdaOffer)ach.push("📈 少年沽空股神");if(state.burnoutCount===0)ach.push("🛡️ 零崩潰大師");if(state.love.dating&&offer&&state.love.stability>=70)ach.push("💗 神仙眷侶");if(state.bg==="grassroots"&&offer)ach.push("💼 基層逆襲");
   let hl="",sm="";
   if(isSuper||isTop){hl=isSuper?"👑 2026 HKDSE 超級狀元！":"🏆 2026 HKDSE 狀元！";sm=`鎖定 ${status}【${offer.code} ${offer.uni} — ${offer.name}】正式 Offer！`;}
   else if(offer){hl=`🎉 ${status} 錄取：${offer.uni} — ${offer.name}`;sm=`Best 5 ${std5} 分，八月派位以 ${offer.fw}（實際線 ${offer.cut}）奪得 ${status}【${offer.code} ${offer.name}】！`;}
@@ -607,11 +1143,42 @@ function finalizeOutcome(offer,status,ivLog=[]){
   if(le){appendLog(le);sm+=" "+le;}
   VN.setScene(win?"bg_hall":"bg_mtr",win?"fx-petals":"fx-rain");VN.setNPC(state.love.dating?"char_crush":"char_misschan",true);
   VN.say(win?"2026 放榜圓夢":"2026 放榜結算",`${hl} ${le||"六年青春劃上句點，新的人生篇章正式展開！"}`,win?(state.love.dating?"love":""):"warn");
-  state.finalSummary={hl,sm,std5,lv,ach,le};
+  const endId=isSuper?"super":isTop?"top":state.flags.cuhkSndas?"cuhk_sndas":state.flags.nvdaOffer?"nvda_offer":(offer&&offer.tier===1)?"top3":offer?"ugc8":status==="band_a_wipeout"?"wipeout":(p22&&std5>=17)?"self_fin":p2?"asso_hd":"retake";
+  const bdg=[];
+  if(status==="Band A1")bdg.push("a1_sniper");if(status==="Band A3")bdg.push("a3_saver");
+  if(state.droppedElective&&offer)bdg.push("drop_smart");if(state.startedWith3X&&!state.droppedElective&&offer&&offer.tier===1)bdg.push("iron_3x");
+  if(state.burnoutCount===0)bdg.push("no_burnout");if(state.bg==="grassroots"&&offer)bdg.push("grassroots_win");
+  if(state.bg==="tiger"&&offer&&offer.tier===1)bdg.push("tiger_top3");if(state.money>=3000)bdg.push("rich_grad");
+  if(state.love.dating&&offer&&state.love.stability>=70)bdg.push("love_ugc");if(state.love.brokenUp&&offer)bdg.push("breakup_win");
+  if(state.love.focusBuff&&offer&&offer.tier===1)bdg.push("focus_top3");if(state.npc.classmate>=35&&state.npc.teacher>=35&&state.npc.counselor>=35)bdg.push("all_npc");
+  Codex.unlock(endId,bdg,offer);
+  const goalPassed=state.goal?Boolean(state.goal.check(state,offer)):false;
+  if(goalPassed)ach.push(`🏅 目標達成：${state.goal.title}`);
+  state.finalSummary={hl,sm,std5,lv,ach,le,goalPassed};
   const fin=document.getElementById("finishSection");
-  fin.innerHTML=`<div class="center-glass ${isTop||isSuper?"gold":""}"><div class="cg-step">2026 HKDSE 終局｜Best 5：${std5} 分</div><h3 class="cg-title">${hl}</h3><p style="font-size:13px;margin:0 0 8px;color:#e2e8f0;">${sm}</p><div class="ach-row">${ach.map(a=>`<span class="ach-badge">${a}</span>`).join("")}</div><div class="cg-desc">• 最大加分：${state.bestEvent.term}「${state.bestEvent.title}」<br/>• 最大過勞：${state.worstTerm.term}（崩潰 ${state.burnoutCount} 次）${ivLog.length?`<br/>• 面試：${ivLog.join("；")}`:""}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button id="downloadCardBtn" class="float-btn gold-btn" style="text-align:center;">📸 下載放榜人生卡</button><button id="playAgainBtn" class="float-btn primary" style="text-align:center;">🔄 再玩一局</button></div></div>`;
+  fin.innerHTML=`<div class="center-glass ${isTop||isSuper?"gold":""}"><div class="cg-step">2026 HKDSE 終局｜Best 5：${std5} 分</div><h3 class="cg-title">${hl}</h3><p style="font-size:13px;margin:0 0 8px;color:#e2e8f0;">${sm}</p><div class="ach-row">${ach.map(a=>`<span class="ach-badge">${a}</span>`).join("")}</div><div class="cg-desc">• 最大加分：${state.bestEvent.term}「${state.bestEvent.title}」<br/>• 最大過勞：${state.worstTerm.term}（崩潰 ${state.burnoutCount} 次）${ivLog.length?`<br/>• 面試：${ivLog.join("；")}`:""}${state.goal?`<br/>• 🎯 挑戰目標【${state.goal.title}】：${goalPassed?"✅ 挑戰成功！已加蓋金色印章":"❌ 未能達成"}`:""}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button id="downloadCardBtn" class="float-btn gold-btn" style="text-align:center;">📸 下載放榜人生卡</button><button id="playAgainBtn" class="float-btn primary" style="text-align:center;">🔄 再玩一局</button></div></div>`;
   document.getElementById("downloadCardBtn").onclick=()=>{AudioEngine.playSfx("click");downloadLifeCard();};
-  document.getElementById("playAgainBtn").onclick=()=>{AudioEngine.playSfx("click");startGame();};
+  document.getElementById("playAgainBtn").onclick=()=>{AudioEngine.playSfx("click");openOnboard();};
+  renderUI();
+}
+
+function triggerExpelledEnding(mode="female"){
+  state.phase="finished";AudioEngine.playSfx("warn");
+  const isM=(mode==="male");
+  const hl=isM?"📉 隱藏結局：爆倉青春——歸零的籌碼":"💔 隱藏結局：退學星途——未完的青春";
+  const sm=isM?"沒設止蝕的空單一夜間被 30% 暴漲徹底夾爆倉兼倒欠孖展，加上你身心崩潰、成績斷崖式下滑兼上堂違規炒股，校方最終作出勒令退學處分……":"兼職通告與繁重 DSE 學業徹底失衡，你在巨大壓力下成績下滑兼多次違反校規。網民公審與經理人公司雪藏同時爆發，校方最終作出勒令退學處分……";
+  const ach=isM?["📉 爆倉退學","💸 少年大淡友"]:["💔 勒令退學","📱 曇花一現 KOL"];
+  const tip=isM?"若想走「美股操盤」並觸發 <strong>HKU／HKUST 特別保送</strong>，需於 F6 上學期前將數商科（MATH/ECON/BAFS/ICT）練至 <strong>≥ 80 分</strong> 且保持身心 <strong>≥ 35</strong>！":"若想走「兼職星途」並觸發 <strong>中文大學 SNDAS 保送</strong>，需於 F6 上學期前將任一選修科練至 <strong>≥ 80 分</strong> 且保持身心 <strong>≥ 35</strong>！";
+  Codex.unlock(isM?"expelled_m":"expelled_f",[]);
+  appendLog("\n================================================\n"+hl+"\n"+sm+"\n================================================");
+  VN.setScene("bg_mtr","fx-rain");VN.setNPC("char_misschan",true);
+  VN.say("退學處分",`${hl} ${sm}`,"warn");
+  const lv={};activeSubjects().forEach(k=>{lv[k]=rawToLevel(state.subjects[k]||0);});
+  state.finalSummary={hl,sm,std5:"—",lv,ach,le:isM?"📉 市場的教訓：槓桿與僥倖終須付出代價。":"🌧️ 青春的代價：魚與熊掌未能兼得。"};
+  const fin=document.getElementById("finishSection");
+  fin.innerHTML=`<div class="center-glass"><div class="cg-step">隱藏 Bad Ending</div><h3 class="cg-title">${hl}</h3><p style="font-size:13px;margin:0 0 8px;color:#e2e8f0;">${sm}</p><div class="ach-row">${ach.map(a=>`<span class="ach-badge">${a}</span>`).join("")}</div><div class="cg-desc">💡 通關提示：${tip}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button id="downloadCardBtn" class="float-btn gold-btn" style="text-align:center;">📸 下載放榜人生卡</button><button id="playAgainBtn" class="float-btn primary" style="text-align:center;">🔄 再玩一局</button></div></div>`;
+  document.getElementById("downloadCardBtn").onclick=()=>{AudioEngine.playSfx("click");downloadLifeCard();};
+  document.getElementById("playAgainBtn").onclick=()=>{AudioEngine.playSfx("click");openOnboard();};
   renderUI();
 }
 
@@ -625,7 +1192,7 @@ function downloadLifeCard(){
   ctx.fillStyle="#cbd5e1";ctx.font="22px sans-serif";ctx.fillText(`出身：${state.bg==="tiger"?"高壓虎媽":state.bg==="grassroots"?"基層兼職":"小康家庭"} ｜ 修讀：${state.electives.length}X（${state.electives.join("、")}）`,80,214);
   ctx.fillStyle="rgba(250,204,21,0.18)";ctx.strokeStyle="#facc15";ctx.beginPath();ctx.roundRect(80,248,740,118,18);ctx.fill();ctx.stroke();
   ctx.fillStyle="#fde047";ctx.font="bold 24px sans-serif";ctx.fillText("2026 HKDSE 最佳五科（Best 5）",110,292);
-  ctx.fillStyle="#fff";ctx.font="bold 48px sans-serif";ctx.fillText(`${f.std5} 分`,620,324);
+  ctx.fillStyle="#fff";ctx.font="bold 48px sans-serif";ctx.fillText(f.std5==="—"?"退學終局":`${f.std5} 分`,620,324);
   ctx.fillStyle="#e2e8f0";ctx.font="21px sans-serif";ctx.fillText(f.hl.slice(0,32),110,338);
   ctx.fillStyle="#93c5fd";ctx.font="bold 22px sans-serif";ctx.fillText("各科實戰等級",80,418);
   const keys=activeSubjects();
@@ -635,18 +1202,39 @@ function downloadLifeCard(){
   ctx.fillStyle="#f9a8d4";ctx.font="22px sans-serif";ctx.fillText((f.le||"✨ 六年全力以赴，無悔青春。").slice(0,38),80,by+86);
   ctx.fillStyle="rgba(15,23,42,0.55)";ctx.beginPath();ctx.roundRect(80,by+120,740,140,16);ctx.fill();
   ctx.fillStyle="#e2e8f0";ctx.font="20px sans-serif";ctx.fillText(`• 最大加分事件：${state.bestEvent.term}「${state.bestEvent.title}」`,106,by+166);ctx.fillText(`• 最大過勞學期：${state.worstTerm.term}（崩潰 ${state.burnoutCount} 次）`,106,by+206);ctx.fillText(`• 結算零用錢：$${state.money} ｜ 身心餘額：${Math.round(state.wellbeing)} / 100`,106,by+246);
-  ctx.fillStyle="rgba(255,255,255,0.45)";ctx.font="18px sans-serif";ctx.fillText("Generated by HKDSE Life Simulator v8 Floating Edition",80,1096);
+  if(f.goalPassed&&state.goal){
+    ctx.save();ctx.translate(748,148);ctx.rotate(-0.22);
+    ctx.beginPath();ctx.arc(0,0,76,0,Math.PI*2);ctx.fillStyle="rgba(217,119,6,0.24)";ctx.fill();
+    ctx.lineWidth=5;ctx.strokeStyle="#fbbf24";ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,63,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle="#fde68a";ctx.stroke();
+    ctx.fillStyle="#fde68a";ctx.textAlign="center";
+    ctx.font="bold 15px sans-serif";ctx.fillText("★ CHALLENGE ★",0,-24);
+    ctx.font="bold 24px sans-serif";ctx.fillText("目標達成",0,8);
+    ctx.font="bold 14px sans-serif";ctx.fillText(state.goal.title.slice(0,7),0,34);
+    ctx.restore();
+  }
+  ctx.fillStyle="rgba(255,255,255,0.45)";ctx.font="18px sans-serif";ctx.fillText("Generated by HKDSE Life Simulator v10.0 Floating Edition",80,1096);
   const a=document.createElement("a");a.download=`HKDSE_2026_${state.name}_LifeCard.png`;a.href=cv.toDataURL("image/png");a.click();
 }
 
 const overlay=document.getElementById("overlay");
-function closeAll(){overlay.classList.remove("show");document.getElementById("logDrawer").classList.remove("open");document.getElementById("statsModal").classList.remove("open");document.getElementById("settingsModal").classList.remove("open");}
+function closeAll(){overlay.classList.remove("show");document.getElementById("logDrawer").classList.remove("open");document.getElementById("statsModal").classList.remove("open");document.getElementById("settingsModal").classList.remove("open");document.getElementById("codexModal").classList.remove("open");}
 overlay.onclick=closeAll;
 document.querySelectorAll(".closePanelBtn").forEach(b=>b.onclick=()=>{AudioEngine.playSfx("click");closeAll();});
 document.getElementById("openLogBtn").onclick=()=>{AudioEngine.playSfx("click");closeAll();overlay.classList.add("show");document.getElementById("logDrawer").classList.add("open");logEl.scrollTop=logEl.scrollHeight;};
+document.getElementById("openCodexBtn").onclick=()=>{AudioEngine.playSfx("click");closeAll();renderCodex("endings");overlay.classList.add("show");document.getElementById("codexModal").classList.add("open");};
+document.querySelectorAll(".codex-tab").forEach(b=>b.onclick=()=>{AudioEngine.playSfx("click");renderCodex(b.dataset.tab);});
 document.getElementById("openStatsBtn").onclick=()=>{AudioEngine.playSfx("click");closeAll();overlay.classList.add("show");document.getElementById("statsModal").classList.add("open");};
 document.getElementById("openSettingsBtn").onclick=()=>{AudioEngine.playSfx("click");closeAll();overlay.classList.add("show");document.getElementById("settingsModal").classList.add("open");};
-document.getElementById("startBtn").onclick=()=>{AudioEngine.playSfx("click");closeAll();startGame();};
+document.getElementById("startBtn").onclick=()=>{AudioEngine.playSfx("click");closeAll();obCfg.bg=document.getElementById("bgSelect").value;obCfg.gender=document.getElementById("genderSelect").value;document.getElementById("obName").value=document.getElementById("nameInput").value;openOnboard();};
+document.getElementById("clearCodexBtn").onclick=()=>{
+  AudioEngine.playSfx("warn");
+  if(confirm("確定要永久清除所有跨局圖鑑紀錄（包括結局、徽章與八大 Offer）嗎？此操作無法復原。")){
+    try{localStorage.removeItem("dse_v9_codex");}catch(_){}
+    renderCodex("endings");
+    showCodexToast("🗑️ 跨局圖鑑紀錄已全部清除");
+  }
+};
 document.getElementById("t2RestBtn").onclick=()=>doT2("rest");
 document.getElementById("t2LightBtn").onclick=()=>doT2("light");
 document.getElementById("t3ParttimeBtn").onclick=()=>doT3("parttime");
@@ -657,15 +1245,26 @@ document.getElementById("t4GroupBtn").onclick=()=>doT4("group");
 document.getElementById("t4OffBtn").onclick=()=>doT4("off");
 document.getElementById("confirmElectivesBtn").onclick=()=>{
   const ck=[...document.querySelectorAll("#electivesGrid input:checked")];if(ck.length!==2&&ck.length!==3)return;
-
   AudioEngine.playSfx("bell");const baseAvg=avgStudy();state.electives=ck.map(el=>AVAILABLE_ELECTIVES[+el.value]);state.startedWith3X=(state.electives.length===3);
-const mx=Math.max(state.apt.lang,state.apt.sci,state.apt.biz);
+  const mx=Math.max(state.apt.lang,state.apt.sci,state.apt.biz);
   state.electives.forEach(s=>{const v=state.apt[SUBJ_CAT[s]];state.affinity[s]=(v>=mx&&v>=2)?"high":(v===0&&mx>=3)?"low":"mid";state.subjects[s]=clamp(baseAvg+(state.affinity[s]==="high"?4:state.affinity[s]==="low"?-4:0),18,65);});
   appendLog(`你選擇了 ${state.electives.length}X 高中選修科：${state.electives.join("、")}！`);
   VN.setScene("bg_classroom_day");VN.setNPC("");VN.say("旁白",`選修科已鎖定為 ${state.electives.join("、")}！中三下學期正式開始。`);
   state.phase="tasks";renderUI();
 };
-startGame();
+
+document.querySelectorAll("#obGenderSeg .id-btn").forEach(b=>b.onclick=()=>{AudioEngine.playSfx("click");obCfg.gender=b.dataset.val;syncOnboardUI();});
+document.querySelectorAll("#obBgSeg .id-btn").forEach(b=>b.onclick=()=>{AudioEngine.playSfx("click");obCfg.bg=b.dataset.val;syncOnboardUI();});
+document.querySelectorAll("#obModeSeg .id-btn").forEach(b=>b.onclick=()=>{AudioEngine.playSfx("click");obCfg.mode=b.dataset.val;syncOnboardUI();});
+document.getElementById("obConfirmBtn").onclick=()=>{
+  AudioEngine.playSfx("bell");
+  const nm=(document.getElementById("obName").value||"Alex").trim();
+  try{localStorage.setItem("dse_v10_pref",JSON.stringify({name:nm,gender:obCfg.gender}));}catch(_){}
+  document.getElementById("onboardWrap").classList.remove("open");
+  if(obCfg.mode==="challenge")openGoalPicker();
+  else startGame(null);
+};
+openOnboard();
 </script>
 </body>
 </html>
